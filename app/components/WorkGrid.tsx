@@ -469,7 +469,7 @@ export default function WorkGrid({
                 </div>
 
                 {/* Always visible gradient & text overlay */}
-                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-95 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-400 pointer-events-none">
+                <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-95 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity duration-400 pointer-events-none">
                   {/* Project Number */}
                   <div className="flex items-center gap-2 mb-2 text-primary font-mono text-xs font-bold tracking-wider">
                     <span className="w-6 h-[2px] bg-primary inline-block" />
@@ -505,30 +505,32 @@ export default function WorkGrid({
                     {caseStudyUrl ? (
                       <Link
                         href={caseStudyUrl}
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:underline"
+                        aria-label={`عرض دراسة الحالة: ${project.title}`}
+                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <span>عرض دراسة الحالة</span>
-                        <span className="text-base font-sans">←</span>
+                        <span className="text-base font-sans" aria-hidden="true">←</span>
                       </Link>
                     ) : project.externalLink ? (
                       <a
                         href={project.externalLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:underline"
+                        aria-label={`مشاهدة الفيديو على يوتيوب: ${project.title}`}
+                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <span>مشاهدة الفيديو على يوتيوب</span>
-                        <span className="text-base font-sans">↗</span>
+                        <span className="text-base font-sans" aria-hidden="true">↗</span>
                       </a>
                     ) : (
-                      <button type="button" aria-label={project.title} onClick={(event) => {
+                      <button type="button" aria-label={`عرض تفاصيل العمل: ${project.title}`} onClick={(event) => {
                         event.stopPropagation()
                         openModal(project)
-                      }} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:underline text-right">
+                      }} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:underline text-right focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                         <span>عرض تفاصيل العمل</span>
-                        <span className="text-base font-sans">←</span>
+                        <span className="text-base font-sans" aria-hidden="true">←</span>
                       </button>
                     )}
                   </div>
