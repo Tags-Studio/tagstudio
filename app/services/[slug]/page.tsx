@@ -9,9 +9,7 @@ import ServicePortfolioGrid from "@/app/components/ServicePortfolioGrid"
 import CompanyProfilePage from "@/components/case-studies/CompanyProfilePage"
 
 type Props = {
-  params: {
-    slug: string
-  }
+  params: Promise<{ slug: string }>
 }
 
 const baseUrl = "https://www.wearetagstudio.com"
@@ -55,8 +53,8 @@ export function generateStaticParams() {
   }))
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const service = getServiceBySlug(params.slug)
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const service = getServiceBySlug((await params).slug)
 
   if (!service) {
     return {}
@@ -96,8 +94,8 @@ export function generateMetadata({ params }: Props): Metadata {
   }
 }
 
-export default function ServicePage({ params }: Props) {
-  const service = getServiceBySlug(params.slug)
+export default async function ServicePage({ params }: Props) {
+  const service = getServiceBySlug((await params).slug)
 
   if (!service) {
     notFound()
