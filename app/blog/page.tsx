@@ -5,11 +5,11 @@ import BlogClientSection from "@/app/blog/BlogClientSection"
 
 // ✅ SEO Metadata - Google will read this
 interface Props {
-  searchParams: { category?: string }
+  searchParams: Promise<{ category?: string }>
 }
 
-export function generateMetadata({ searchParams }: Props): Metadata {
-  const hasCategory = !!searchParams?.category
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const hasCategory = !!(await searchParams)?.category
 
   return {
     title: "مدونة التصميم والهوية البصرية",
