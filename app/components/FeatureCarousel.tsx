@@ -46,12 +46,12 @@ export default function FeatureCarousel() {
           </h2>
         </div>
 
-        {/* Pure CSS scroll-snap container: Zero JS, zero forced reflow, ultra fast */}
-        <div className="flex overflow-x-auto pb-4 gap-6 scroll-smooth snap-x snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        {/* Stacked mobile cards, two columns on tablets; keep desktop scroll-snap layout. */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:flex lg:overflow-x-auto lg:pb-4 lg:scroll-smooth lg:snap-x lg:snap-mandatory [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {features.map((feature) => (
             <article
               key={feature.href}
-              className="flex h-[420px] min-w-[280px] sm:min-w-[320px] flex-col justify-between rounded-3xl border border-border bg-card p-8 shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-md snap-start shrink-0"
+              className="flex min-w-0 flex-col justify-between rounded-3xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:border-primary/30 hover:shadow-md sm:p-6 lg:h-[420px] lg:min-w-[320px] lg:p-8 lg:snap-start lg:shrink-0"
             >
               <div className="text-center">
                 <div className="mb-4 flex h-24 items-center justify-center">
@@ -60,8 +60,8 @@ export default function FeatureCarousel() {
                     alt=""
                     width={160}
                     height={160}
-                    sizes="160px"
-                    className="h-32 w-32 object-contain"
+                    sizes="(min-width: 1024px) 128px, 96px"
+                    className="h-24 w-24 max-w-full object-contain lg:h-32 lg:w-32"
                   />
                 </div>
                 <h3 className="mb-2 text-xl font-bold text-foreground">
