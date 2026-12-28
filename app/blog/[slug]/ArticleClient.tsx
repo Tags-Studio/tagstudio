@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { whatsappUrl } from "@/lib/inquiries"
+import { cleanHeadingText, headingLevel, isSkippedTitleRepeat } from "@/lib/article-headings"
 import { BlogPost } from "@/lib/blogData"
 
 // ✅ دالة ذكية لاستبدال التاجات (مثل [صح] أو [تحذير] أو [نجمة]) بأيقونات SVG تفاعلية فورية دون الحاجة لرفع صور
@@ -181,27 +182,11 @@ export default function ArticleClient({ post }: Props) {
       const trimmed = line.trim()
       if (!trimmed) return
 
-      // Heading detection matching the formatter logic (excluding numbered lists which are processed as cards)
-      const isHeading = 
-        (trimmed.length < 90 && (
-          trimmed.endsWith(":") || 
-          trimmed.startsWith("السر") || 
-          trimmed.startsWith("الخطوة") || 
-          trimmed.startsWith("لماذا") || 
-          trimmed.startsWith("ما هي") || 
-          trimmed.startsWith("أخطاء") ||
-          trimmed.startsWith("أولاً") ||
-          trimmed.startsWith("ثانياً") ||
-          trimmed.startsWith("ثالثاً") ||
-          trimmed.startsWith("رابعاً") ||
-          trimmed.startsWith("خامساً")
-        )) && !/^[١٢٣٤٥٦٧٨٩\d]+\./.test(trimmed)
-
-      if (isHeading) {
-        const text = trimmed.replace(/:$/, "")
+      // Same rule as the renderer: only section headings (h2) go in the table of contents
+      if (headingLevel(trimmed, post.title) === 2) {
         extractedHeadings.push({
           id: `heading-${index}`,
-          text,
+          text: cleanHeadingText(trimmed),
         })
       }
     })
@@ -342,22 +327,12 @@ export default function ArticleClient({ post }: Props) {
       }
 
       // 1. Heading Formatting (Cycles through Logo colors)
-      const isMarkdownHeading = line.startsWith("#")
-      const isHeading = 
-        isMarkdownHeading ||
-        ((line.length < 90 && (
-          line.endsWith(":") || 
-          line.startsWith("السر") || 
-          line.startsWith("الخطوة") || 
-          line.startsWith("لماذا") || 
-          line.startsWith("ما هي") || 
-          line.startsWith("أخطاء") ||
-          line.startsWith("أولاً") ||
-          line.startsWith("ثانياً") ||
-          line.startsWith("ثالثاً") ||
-          line.startsWith("رابعاً") ||
-          line.startsWith("خامساً")
-        )) && !/^[١٢٣٤٥٦٧٨٩\d]+\./.test(line))
+      if (isSkippedTitleRepeat(line, post.title)) {
+        flushList(i)
+        continue
+      }
+      const level = headingLevel(line, post.title)
+      const isHeading = level > 0
 
       if (isHeading) {
         flushList(i)
@@ -365,13 +340,23 @@ export default function ArticleClient({ post }: Props) {
         // Alternate headings through logo colors
         const headingColorClass = logoColors[renderedElements.length % logoColors.length].border
         renderedElements.push(
-          <h2 
-            key={`h2-${i}`} 
-            id={`heading-${i}`}
-            className={`text-[24px] md:text-[30px] font-black text-neutral-900 dark:text-neutral-100 mt-12 mb-6 pt-4 border-r-[5px] ${headingColorClass} pr-4 scroll-mt-28 leading-snug font-outfit`}
-          >
-            {parseMarkdownInline(cleanText)}
-          </h2>
+          level === 2 ? (
+            <h2
+              key={`h2-${i}`}
+              id={`heading-${i}`}
+              className={`text-[24px] md:text-[30px] font-black text-neutral-900 dark:text-neutral-100 mt-12 mb-6 pt-4 border-r-[5px] ${headingColorClass} pr-4 scroll-mt-28 leading-snug font-outfit`}
+            >
+              {parseMarkdownInline(cleanText)}
+            </h2>
+          ) : (
+            <h3
+              key={`h3-${i}`}
+              id={`heading-${i}`}
+              className="text-[20px] md:text-[24px] font-extrabold text-neutral-900 dark:text-neutral-100 mt-10 mb-4 scroll-mt-28 leading-snug font-outfit"
+            >
+              {parseMarkdownInline(cleanText)}
+            </h3>
+          )
         )
         continue
       }

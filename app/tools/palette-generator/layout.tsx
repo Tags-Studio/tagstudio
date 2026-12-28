@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "مولد لوحات الألوان المتناسقة للهويات والمواقع | تاج ستوديو",
+  title: "مولد لوحات الألوان المتناسقة للهويات والمواقع",
   description: "ولد لوحات ألوان احترافية متناسقة لهويتك البصرية وموقعك الإلكتروني مع أكواد HEX و RGB و CSS مع نصائح التطبيق لمختلف المجالات التجارية.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/palette-generator" },
   openGraph: {

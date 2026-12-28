@@ -41,12 +41,13 @@ function getSeoTitle(title: string): string {
   }
   
   // Truncate cleanly at a space boundary to fit within 47 chars
-  const truncated = title.substring(0, 44).trim()
-  const lastSpace = truncated.lastIndexOf(' ')
-  if (lastSpace > 20) {
-    return truncated.substring(0, lastSpace).trim() + '...'
-  }
-  return truncated + '...'
+  // A question or a colon usually ends the clause people search for.
+  const clause = title.match(/^(.{15,60}?[؟?:])\s/)?.[1]
+  if (clause) return clause.replace(/:$/, "").trim()
+
+  // Never cut a title mid-thought with "...": search engines shorten long titles
+  // on their own, while a literal ellipsis stays in every share and AI citation.
+  return title
 }
 
 function getSeoDescription(description: string): string {

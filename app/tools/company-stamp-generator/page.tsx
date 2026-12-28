@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import StampGeneratorClient from "./StampGeneratorClient"
 
 export const metadata: Metadata = {
-  title: "مولّد الأختام الرسمية مجاناً للشركات والمؤسسات | تاج ستوديو",
+  title: "مولّد الأختام الرسمية مجاناً للشركات والمؤسسات",
   description:
     "صمم وأنشئ ختماً رسمياً لشركتك أو مؤسستك مجاناً وبثوانٍ معدودة. خصّص النصوص، الألوان، الأشكال والخطوط، وقم بتحميل الختم بصيغ PNG و SVG عالية الدقة.",
   keywords: [

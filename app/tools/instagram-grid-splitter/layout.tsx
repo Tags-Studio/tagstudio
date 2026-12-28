@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "أداة تقسيم الصور لشبكة إنستغرام وجريد 3x3 | تاج ستوديو",
+  title: "أداة تقسيم الصور لشبكة إنستغرام وجريد 3x3",
   description: "قسم صورك وتصاميمك إلى مربعات متناسقة 3x1 أو 3x3 لإنشاء جريد إنستغرام احترافي ومبهر بصرياً. أداة مجانية سريعة بدون تقليل جودة الصورة.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/instagram-grid-splitter" },
   openGraph: {

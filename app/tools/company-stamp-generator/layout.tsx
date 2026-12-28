@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "صانع أختام الشركات والمؤسسات الرسمية أونلاين | تاج ستوديو",
+  title: "صانع أختام الشركات والمؤسسات الرسمية أونلاين",
   description: "صمم ختم شركتك أو مؤسستك الرسمية مجاناً وبجودة عالية للطباعة بصيغ PNG و SVG. خيارات تخصيص متعددة للشركات في السعودية ومصر.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/company-stamp-generator" },
   openGraph: {

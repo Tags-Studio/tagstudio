@@ -3,7 +3,7 @@ import Script from "next/script"
 import GradientGeneratorClient from "./GradientGeneratorClient"
 
 export const metadata: Metadata = {
-  title: "مولد التدرجات اللونية الفاخرة Mesh Gradients | تاج ستوديو",
+  title: "مولد التدرجات اللونية الفاخرة Mesh Gradients",
   description:
     "أداة مجانية لتصميم تدرجات سائلة وعصرية (Mesh Gradients) مع نويز سينمائي وخلفيات أورورا. انسخ كود CSS وفيكتور Figma أو حمّل خلفيات 4K بدقة عالية.",
   keywords: [

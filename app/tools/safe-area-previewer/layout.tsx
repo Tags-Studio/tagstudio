@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "أداة معاينة المنطقة الآمنة لستوري وريلز السوشيال | تاج ستوديو",
+  title: "أداة معاينة المنطقة الآمنة لستوري وريلز السوشيال",
   description: "تأكد من عدم تغطية أزرار ونصوص تيك توك وإنستغرام وسناب شات لعناصر تصميمك. عاين المنطقة الآمنة (Safe Area) لتصاميمك وفيديوهاتك فوراً.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/safe-area-previewer" },
   openGraph: {
