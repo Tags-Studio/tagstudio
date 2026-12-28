@@ -1,3 +1,4 @@
+import { articleBody } from "@/lib/article-body"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { blogPosts } from "@/lib/blogData"
@@ -205,7 +206,7 @@ export default function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ArticleClient post={post} />
+      <ArticleClient post={{ ...post, content: articleBody(post.content) }} />
     </>
   )
 }

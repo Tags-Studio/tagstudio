@@ -38,6 +38,7 @@ for (const url of urls) {
   }
   if (path.startsWith("/locations/")) assert.doesNotMatch(html, /GeoCoordinates|PostalAddress/, path)
   if (path.startsWith("/blog/")) {
+    assert.doesNotMatch(html, /SEO (Metadata )?Deliverables|بيانات السيو والبيانات الوصفية الملحقة|المخرجات التوثيقية واستراتيجية تحسين محركات البحث/, path)
     assert.match(html, /<main[^>]*>[\s\S]*href="\/services"[\s\S]*<\/main>/, path)
     assert.doesNotMatch(html, /\]\((https:\/\/wa.me|\/services\/)/, path)
   }
