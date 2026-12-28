@@ -2,6 +2,7 @@ import { articleBody } from "@/lib/article-body"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { blogPosts } from "@/lib/blogData"
+import { findPublishedPost, getPublishedPosts } from "@/lib/blog-publication.mjs"
 import ArticleClient from "@/app/blog/[slug]/ArticleClient"
 
 interface Props {
@@ -63,8 +64,7 @@ function getSeoDescription(description: string): string {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const today = new Date().toISOString().split("T")[0]
-  const post = blogPosts.find((item) => item.slug === params.slug && item.date <= today)
+  const post = findPublishedPost(blogPosts, params.slug)
 
   if (!post) {
     return {}
@@ -119,18 +119,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export async function generateStaticParams() {
-  const today = new Date().toISOString().split("T")[0]
 
-  return blogPosts
-    .filter((post) => post.date <= today)
+  return getPublishedPosts(blogPosts)
     .map((post) => ({
       slug: post.slug,
     }))
 }
 
 export default function BlogPostPage({ params }: Props) {
-  const today = new Date().toISOString().split("T")[0]
-  const post = blogPosts.find((item) => item.slug === params.slug && item.date <= today)
+  const post = findPublishedPost(blogPosts, params.slug)
 
   if (!post) {
     notFound()
