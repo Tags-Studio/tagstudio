@@ -1,6 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
+import { Check } from "lucide-react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import type { z } from "zod"
@@ -98,8 +99,17 @@ export default function ContactForm() {
             {en ? "By submitting you agree to our " : "بإرسال الطلب، أنت توافق على "}
             <a href="/privacy-policy" className="underline">{en ? "privacy policy (Arabic)" : "سياسة الخصوصية"}</a>
           </p>
-          <div role="status" aria-live="polite">
-            {status === "success" && (en ? "Request received. We’ll contact you to confirm the details." : "استلمنا طلبك وسنتواصل معك لتأكيد التفاصيل.")}
+          <div role="status" aria-live="polite" aria-atomic="true">
+            {status === "success" && (
+              <div className="flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-green-800 dark:border-green-800 dark:bg-green-950 dark:text-green-200">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300" aria-hidden="true">
+                  <Check className="h-5 w-5" strokeWidth={2.5} />
+                </span>
+                <p className="min-w-0 flex-1 self-center leading-6">
+                  {en ? "Request received. We’ll contact you to confirm the details." : "استلمنا طلبك وسنتواصل معك لتأكيد التفاصيل."}
+                </p>
+              </div>
+            )}
             {status === "error" && <p className="text-red-700 dark:text-red-300">
               {en ? "Couldn’t send. Try again or " : "تعذّر الإرسال. حاول مرة أخرى أو "}
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">{en ? "contact us on WhatsApp" : "تواصل عبر واتساب"}</a>.
