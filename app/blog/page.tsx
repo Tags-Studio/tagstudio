@@ -1,6 +1,7 @@
 // ✅ NO "use client" — this is a Server Component for SEO
 import type { Metadata } from "next"
 import { blogPosts } from "@/lib/blogData"
+import { getPublishedPosts } from "@/lib/blog-publication.mjs"
 import BlogClientSection from "@/app/blog/BlogClientSection"
 
 // ✅ SEO Metadata - Google will read this
@@ -43,15 +44,13 @@ export function generateMetadata({ searchParams }: Props): Metadata {
   }
 }
 
-// ✅ Revalidate the page daily to auto-publish scheduled articles
+// Revalidate daily for reviewed articles on/after their scheduled date
 export const revalidate = 86400
 
 // ✅ Server Component — rendered on the server, fully readable by Google
 export default function BlogPage() {
-  const today = new Date().toISOString().split("T")[0]
   // Keep article bodies server-side. Search and category filters only need the card fields.
-  const publishedPosts = blogPosts
-    .filter(post => post.date <= today)
+  const publishedPosts = getPublishedPosts(blogPosts)
     .map(({ content: _body, ...card }) => card)
 
   return (

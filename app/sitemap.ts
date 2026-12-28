@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next"
 import { blogPosts } from "@/lib/blogData"
+import { getPublishedPosts } from "@/lib/blog-publication.mjs"
 import { caseStudies } from "@/lib/caseStudies"
 import { services } from "@/lib/servicesData"
 import { locations } from "@/lib/locationsData"
 
 const baseUrl = "https://www.wearetagstudio.com"
 
-// Revalidate sitemap daily to automatically include scheduled blog articles as their date arrives
+// Revalidate daily; unreviewed scheduled posts never enter the sitemap
 export const revalidate = 86400
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -86,9 +87,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }))
 
-  // All Published Blog Posts (Filter out future scheduled posts)
-  const today = new Date().toISOString().split("T")[0]
-  const publishedPosts = blogPosts.filter((post) => post.date <= today)
+  // Include the same reviewed posts as the blog index and article route.
+  const publishedPosts = getPublishedPosts(blogPosts)
 
   const publishedPostRoutes: MetadataRoute.Sitemap = publishedPosts.map((post) => ({
     url: `${baseUrl}/blog/${post.slug}`,

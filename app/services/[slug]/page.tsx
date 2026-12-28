@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getServiceBySlug, services } from "@/lib/servicesData"
 import { blogPosts } from "@/lib/blogData"
+import { getPublishedPosts } from "@/lib/blog-publication.mjs"
 import { getProjectsByServiceSlug } from "@/lib/portfolioData"
 import ServicePortfolioGrid from "@/app/components/ServicePortfolioGrid"
 import CompanyProfilePage from "@/components/case-studies/CompanyProfilePage"
@@ -666,14 +667,11 @@ export default function ServicePage({ params }: Props) {
 
         {/* RELATED ARTICLES SECTION */}
         {(() => {
-          const todayStr = new Date().toISOString().split("T")[0]
-          const relatedPosts = blogPosts
+          const relatedPosts = getPublishedPosts(blogPosts)
             .filter((post) =>
-              post.date <= todayStr && (
-                post.category?.includes(service.shortTitle) ||
-                post.title?.includes(service.shortTitle) ||
-                service.keywords?.some((kw) => post.title?.includes(kw) || post.excerpt?.includes(kw))
-              )
+              post.category?.includes(service.shortTitle) ||
+              post.title?.includes(service.shortTitle) ||
+              service.keywords?.some((kw) => post.title?.includes(kw) || post.excerpt?.includes(kw))
             )
             .slice(0, 3)
 
