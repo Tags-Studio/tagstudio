@@ -4,7 +4,7 @@ import Link from "next/link"
 import { useLanguage } from "@/context/LanguageContext"
 
 export default function Footer() {
-  const { language, t } = useLanguage()
+  const { language, dir, t } = useLanguage()
 
   const footerLinks = [
     {
@@ -48,7 +48,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="border-t border-border bg-background">
+    <footer lang={language} dir={dir} className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl overflow-hidden px-6 py-12 lg:px-8">
         <div className="mb-8 text-center max-w-xl mx-auto">
           <h3 className="font-bold text-lg text-foreground">
@@ -61,7 +61,7 @@ export default function Footer() {
 
         <nav
           className="flex flex-wrap justify-center gap-x-6 gap-y-4 border-t border-border/40 pt-8"
-          aria-label="Footer Navigation"
+          aria-label={language === "en" ? "Footer navigation" : "روابط التذييل"}
         >
           {footerLinks.map((link) => (
             <Link
