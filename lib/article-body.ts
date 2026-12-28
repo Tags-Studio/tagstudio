@@ -1,6 +1,7 @@
 // Preserve original editorial appendices in the data file, outside public HTML and client props.
 // Match only reviewed standalone headings. Ordinary discussion of SEO belongs in the article.
 const editorialAppendices = new Set([
+  "## حزمة تسليمات الـ SEO والمحتوى (SEO Deliverables)",
   "### بيانات السيو والبيانات الوصفية الملحقة:",
   "## البيانات الوصفية ومعايير محركات البحث (SEO Deliverables)",
   "## المخرجات التوثيقية واستراتيجية تحسين محركات البحث",
