@@ -883,13 +883,35 @@ export default function ArticleClient({ post }: Props) {
 
           {/* 📝 LEFT COLUMN: Main Post Text */}
           <div ref={contentRef} className="min-w-0 [overflow-wrap:anywhere] lg:col-span-8 flex flex-col">
+            {post.slug === "tasmim-taqreer-sanawi-jamia-khairiya" && (
+              <aside className="mb-8 rounded-2xl border border-border bg-card p-6 leading-8">
+                <p className="font-bold text-foreground">هل تستعد جمعيتك لإعداد تقريرها السنوي؟</p>
+                <p className="mb-4 text-muted-foreground">بعد اعتماد النصوص والأرقام، اطّلع على ما يشمله التصميم وملفات الطباعة والتوزيع الرقمي.</p>
+                <Link href="/services/annual-reports-design" className="font-bold text-primary underline underline-offset-4">خدمة تصميم التقارير السنوية للجمعيات والمؤسسات</Link>
+              </aside>
+            )}
+            {post.slug === "tasmim-olab-tamoor-taghleef-saudi" && (
+              <aside className="mb-8 rounded-2xl border border-border bg-card p-6 leading-8">
+                <p className="font-bold text-foreground">هل تبحث عن تصميم عبوات تمور لمصنعك؟</p>
+                <p className="mb-4 text-muted-foreground">حدّد الأصناف والأوزان ومقاسات العلب، واطّلع على أمثلة تصميم العبوات قبل طلب العرض.</p>
+                <Link href="/services/dates-packaging-design" className="font-bold text-primary underline underline-offset-4">خدمة تصميم علب ومطبوعات التمور</Link>
+              </aside>
+            )}
             {renderFormattedContent(post.content)}
             <aside className="mt-10 rounded-2xl border bg-card p-6">
               <h2 className="text-2xl font-bold">هل تُعدّ موجزًا لمشروعك؟</h2>
-              <p className="my-4">اذكر السوق والمخرجات المطلوبة وتاريخ الإطلاق حتى نحدّد نطاق التصميم معك.</p>
+              <p className="my-4">
+                {post.slug === "tasmim-taqreer-sanawi-jamia-khairiya"
+                  ? "أرسل عدد الصفحات المتوقع ولغة التقرير وموعد التسليم."
+                  : post.slug === "tasmim-olab-tamoor-taghleef-saudi"
+                    ? "أرسل الأصناف والأوزان ومقاسات العبوات أو قالب القص."
+                    : "اذكر السوق والمخرجات المطلوبة وتاريخ الإطلاق حتى نحدّد نطاق التصميم معك."}
+              </p>
               <div className="flex flex-wrap gap-5 font-bold text-primary underline">
                 <Link href="/#contact-form">اطلب عرض سعر</Link>
+                {post.slug === "tasmim-taqreer-sanawi-jamia-khairiya" && <Link href="/services/annual-reports-design">مخرجات خدمة التقارير السنوية</Link>}
                 {post.slug === "tasmim-olab-tamoor-taghleef-saudi" && <Link href="/lp/dates-packaging">نماذج تغليف الأمين</Link>}
+                {post.slug === "tasmim-olab-tamoor-taghleef-saudi" && <Link href="/services/dates-packaging-design">خدمة تصميم العبوات</Link>}
                 {post.slug === "tasmim-howia-basaria-mataem-cafes" && <Link href="/work/zaatar-w-simsim-brand-identity">دراسة حالة زعتر وسمسم</Link>}
                 {post.slug.startsWith("asaar-tasmim-huwiya-") && <Link href="/services/visual-identity">مخرجات تصميم الهوية</Link>}
                 {post.slug === "dalil-tasmim-profile-sharika" && <Link href="/services/company-profile-design">تصميم بروفايل شركة</Link>}

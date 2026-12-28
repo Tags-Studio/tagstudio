@@ -21,6 +21,8 @@ export default function Header() {
   const mobileLinks = [
     ["/", t.nav.home],
     ["/services", t.nav.services],
+    ["/services/annual-reports-design", language === "en" ? "Annual report design" : "تصميم التقارير السنوية"],
+    ["/services/packaging-design", language === "en" ? "Packaging design" : "تصميم التغليف"],
     ["/#portfolio-grid", t.nav.work],
     ["/work", language === "en" ? "Case studies" : "دراسات الحالة"],
     ["/about", t.nav.about],
@@ -90,6 +92,9 @@ export default function Header() {
                 <Link href="/services/packaging-design" className="px-4 py-3 text-sm hover:bg-primary/5 transition-colors border-b border-primary/5">
                   {language === "en" ? "Packaging & Box Design" : "تصميم باكنج وتغليف"}
                 </Link>
+                <Link href="/services/annual-reports-design" className="px-4 py-3 text-sm hover:bg-primary/5 transition-colors border-b border-primary/5">
+                  {language === "en" ? "Annual Report Design" : "تصميم التقارير السنوية"}
+                </Link>
                 <Link href="/services/company-profile-design" className="px-4 py-3 text-sm hover:bg-primary/5 transition-colors border-b border-primary/5">
                   {language === "en" ? "Company Profile Design" : "تصميم بروفايل شركات"}
                 </Link>
@@ -140,7 +145,7 @@ export default function Header() {
                   <span>🌾</span>
                   <div>
                     <div className="font-semibold text-foreground">{language === "en" ? "Agricultural Dev. Assoc." : "جمعية التنمية الزراعية"}</div>
-                    <div className="text-[11px] text-muted-foreground">{language === "en" ? "Corporate Identity" : "هوية مؤسسية وتقارير"}</div>
+                    <div className="text-[11px] text-muted-foreground">{language === "en" ? "Corporate Identity" : "هوية مؤسسية وقوالب تقارير"}</div>
                   </div>
                 </Link>
                 <Link
