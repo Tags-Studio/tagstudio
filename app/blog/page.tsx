@@ -49,7 +49,10 @@ export const revalidate = 86400
 // ✅ Server Component — rendered on the server, fully readable by Google
 export default function BlogPage() {
   const today = new Date().toISOString().split("T")[0]
-  const publishedPosts = blogPosts.filter((post) => post.date <= today)
+  // Keep article bodies server-side. Search and category filters only need the card fields.
+  const publishedPosts = blogPosts
+    .filter(post => post.date <= today)
+    .map(({ content: _body, ...card }) => card)
 
   return (
     <div className="min-h-screen bg-background">

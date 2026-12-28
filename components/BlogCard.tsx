@@ -3,7 +3,7 @@ import Image from "next/image"
 import type { BlogPost } from "@/lib/blogData"
 
 interface BlogCardProps {
-  post: BlogPost
+  post: Omit<BlogPost, "content">
 }
 
 const getCategoryStyles = (category: string) => {
