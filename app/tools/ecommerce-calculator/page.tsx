@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import EcommerceCalculatorClient from "./EcommerceCalculatorClient"
 
 export const metadata: Metadata = {
-  title: "حاسبة التجارة الإلكترونية والتسعير الاحترافي | تاج ستوديو",
+  title: "حاسبة التجارة الإلكترونية والتسعير الاحترافي",
   description:
     "احسب تكاليف منتجاتك، عمولات الشحن، ونسب الإلغاء والمرتجع. اعرف تعادل الـ ROAS وأقصى تكلفة طلب (BE CPS) لتجارتك الإلكترونية أو الدروبشيبينج مجاناً وبسهولة.",
   keywords: [

@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "حاسبة أرباح وتكاليف المتاجر الإلكترونية وحساب ROI | تاج ستوديو",
+  title: "حاسبة أرباح وتكاليف المتاجر الإلكترونية وحساب ROI",
   description: "احسب صافي أرباح متجرك الإلكتروني، وتكاليف الشحن والتغليف، وهامش الربح بدقة لاتخاذ قرارات تسعير مدروسة وزيادة مبيعاتك وأرباحك.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/ecommerce-calculator" },
   openGraph: {

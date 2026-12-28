@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "أداة فحص تباين الألوان ومعايير WCAG للتصميم | تاج ستوديو",
+  title: "أداة فحص تباين الألوان ومعايير WCAG للتصميم",
   description: "تأكد من وضوح وقابلية قراءة ألوان تصميمك وموقعك وفق معايير الوصول العالمية WCAG 2.1. افحص تباين النصوص والخلفيات بسهولة وبشكل فوري.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/color-contrast-checker" },
   openGraph: {

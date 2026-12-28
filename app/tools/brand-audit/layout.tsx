@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "فحص وتقييم قوة الهوية البصرية والعلامة التجارية | تاج ستوديو",
+  title: "فحص وتقييم قوة الهوية البصرية والعلامة التجارية",
   description: "أداة تقييم شاملة لفحص قوة الهوية البصرية لشركتك، مدى اتساق الشعار والألوان، وتوافقها مع معايير السوق لتحديد نقاط القوة وفرص التطوير.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/brand-audit" },
   openGraph: {
