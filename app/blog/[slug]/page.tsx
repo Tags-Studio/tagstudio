@@ -5,9 +5,7 @@ import { blogPosts } from "@/lib/blogData"
 import ArticleClient from "@/app/blog/[slug]/ArticleClient"
 
 interface Props {
-  params: {
-    slug: string
-  }
+  params: Promise<{ slug: string }>
 }
 
 const baseUrl = "https://www.wearetagstudio.com"
@@ -63,8 +61,9 @@ function getSeoDescription(description: string): string {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
   const today = new Date().toISOString().split("T")[0]
-  const post = blogPosts.find((item) => item.slug === params.slug && item.date <= today)
+  const post = blogPosts.find((item) => item.slug === slug && item.date <= today)
 
   if (!post) {
     return {}
@@ -128,9 +127,10 @@ export async function generateStaticParams() {
     }))
 }
 
-export default function BlogPostPage({ params }: Props) {
+export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params
   const today = new Date().toISOString().split("T")[0]
-  const post = blogPosts.find((item) => item.slug === params.slug && item.date <= today)
+  const post = blogPosts.find((item) => item.slug === slug && item.date <= today)
 
   if (!post) {
     notFound()

@@ -5,11 +5,11 @@ import { getLocationBySlug, getAllLocations } from "@/lib/locationsData"
 import ContactForm from "@/app/components/ContactForm"
 
 type Props = {
-  params: { city: string }
+  params: Promise<{ city: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const location = getLocationBySlug(params.city)
+  const location = getLocationBySlug((await params).city)
   if (!location) {
     return { title: "غير موجود" }
   }
@@ -43,8 +43,8 @@ export async function generateStaticParams() {
   }))
 }
 
-export default function LocationPage({ params }: Props) {
-  const location = getLocationBySlug(params.city)
+export default async function LocationPage({ params }: Props) {
+  const location = getLocationBySlug((await params).city)
 
   if (!location) {
     notFound()
