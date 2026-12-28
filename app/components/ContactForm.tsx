@@ -15,29 +15,36 @@ type FormValues = z.infer<ReturnType<typeof inquirySchema>>
 export default function ContactForm() {
   const { language, dir, t } = useLanguage()
   const en = language === "en"
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+  const [status, setStatus] = useState<"idle" | "success" | "error" | "rate-limited">("idle")
   const started = useRef(false)
+  const honeypot = useRef<HTMLInputElement>(null)
   const { register, reset, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(inquirySchema(en)),
   })
 
   async function send(values: FormValues) {
     setStatus("idle")
+    let failureStatus: "error" | "rate-limited" = "error"
     try {
       const data = new FormData()
       for (const [key, value] of Object.entries(values)) data.append(key, value)
+      data.set("inquiry_reference_code", honeypot.current?.value ?? "")
       const result = await submitContactForm(data)
       if (result.success) {
         leadEvent("generate_lead", "form", values.service)
         setStatus("success")
         reset()
+        if (honeypot.current) honeypot.current.value = ""
         started.current = false
         return
       }
+      if ("code" in result && result.code === "rate_limited") failureStatus = "rate-limited"
     } catch {
       // Retain the brief on transport failure.
     }
-    setStatus("error")
+    // If an autofill tool unexpectedly populated the hidden input, permit a clean retry.
+    if (honeypot.current) honeypot.current.value = ""
+    setStatus(failureStatus)
     leadEvent("quote_error", "form", values.service)
   }
 
@@ -92,6 +99,11 @@ export default function ContactForm() {
             <textarea {...field("message")} rows={4} maxLength={4000} placeholder={en ? "Project, market, deliverables and deadline" : "النشاط والسوق والمخرجات والموعد المطلوب"} />
             {error("message")}
           </label>
+          <div hidden aria-hidden="true">
+            <label>{en ? "Leave blank" : "اتركه فارغًا"}
+              <input ref={honeypot} name="inquiry_reference_code" type="text" autoComplete="off" tabIndex={-1} defaultValue="" />
+            </label>
+          </div>
           <button type="submit" className="apple-button py-3 disabled:opacity-60" disabled={isSubmitting}>
             {isSubmitting ? (en ? "Sending…" : "جارٍ الإرسال…") : (en ? "Send quote request" : "إرسال طلب عرض السعر")}
           </button>
@@ -110,6 +122,10 @@ export default function ContactForm() {
                 </p>
               </div>
             )}
+            {status === "rate-limited" && <p className="text-red-700 dark:text-red-300">
+              {en ? "Too many attempts. Try again in a minute or " : "تمت محاولات إرسال كثيرة. حاول بعد دقيقة أو "}
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">{en ? "contact us on WhatsApp" : "تواصل عبر واتساب"}</a>.
+            </p>}
             {status === "error" && <p className="text-red-700 dark:text-red-300">
               {en ? "Couldn’t send. Try again or " : "تعذّر الإرسال. حاول مرة أخرى أو "}
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">{en ? "contact us on WhatsApp" : "تواصل عبر واتساب"}</a>.
