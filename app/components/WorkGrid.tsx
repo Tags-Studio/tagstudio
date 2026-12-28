@@ -250,7 +250,7 @@ const allProjectsMap = new Map<number, ProjectItem>()
 projects.forEach((p) => allProjectsMap.set(p.id, p))
 
 const allBentoProjects: BentoProject[] = curatedOrder
-  .map((id) => {
+  .map((id): BentoProject | null => {
     const p = allProjectsMap.get(id)
     if (!p) return null
 
@@ -258,7 +258,7 @@ const allBentoProjects: BentoProject[] = curatedOrder
 
     // Dynamic tags and subcategories
     let defaultTags: string[] = []
-    let defaultSubCategory = p.category
+    let defaultSubCategory: string = p.category
 
     if (p.category === "تغليف") {
       defaultTags = ["تغليف"]
@@ -464,7 +464,7 @@ export default function WorkGrid({
                         : "(max-width: 768px) 100vw, 25vw"
                     }
                     className="object-cover transition-transform duration-700 cubic-bezier(0.2, 0.7, 0.2, 1) group-hover:scale-105 group-hover:brightness-90"
-                    priority={idx < 4}
+                    priority={!showHeader && idx === 0}
                   />
                 </div>
 
@@ -523,10 +523,13 @@ export default function WorkGrid({
                         <span className="text-base font-sans">↗</span>
                       </a>
                     ) : (
-                      <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:underline text-right">
+                      <button type="button" aria-label={project.title} onClick={(event) => {
+                        event.stopPropagation()
+                        openModal(project)
+                      }} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:underline text-right">
                         <span>عرض تفاصيل العمل</span>
                         <span className="text-base font-sans">←</span>
-                      </span>
+                      </button>
                     )}
                   </div>
                 </div>

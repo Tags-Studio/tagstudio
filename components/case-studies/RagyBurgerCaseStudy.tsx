@@ -79,7 +79,7 @@ export default function RagyBurgerCaseStudy() {
   ]
 
   return (
-    <main className="bg-[#0a0a0a] text-white relative selection:bg-[#E31E24] selection:text-white">
+    <article className="overflow-x-clip bg-[#0a0a0a] text-white relative selection:bg-[#E31E24] selection:text-white">
       {/* ── Premium Noise Overlay ── */}
       <div 
         className="pointer-events-none fixed inset-0 z-50 mix-blend-screen opacity-[0.05]"
@@ -458,6 +458,6 @@ export default function RagyBurgerCaseStudy() {
           تعرف على خدمة تصميم الهوية البصرية →
         </Link>
       </section>
-    </main>
+    </article>
   )
 }

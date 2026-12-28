@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import { X, Plus, Minus, Send } from "lucide-react"
@@ -31,6 +31,14 @@ export default function ImageModal({
   description,
   caseStudy,
 }: ImageModalProps) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const element = dialog.current
+    if (!isOpen || !element) return
+    element.showModal()
+    return () => element.close()
+  }, [isOpen, imageUrl])
+
   const [zoomLevel, setZoomLevel] = useState(1)
 
   useEffect(() => {
@@ -50,22 +58,17 @@ export default function ImageModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 overflow-y-auto"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-        >
+        <dialog ref={dialog} aria-label={title} onCancel={onClose} onClick={onClose}
+          className="m-auto max-h-[90dvh] w-full max-w-6xl overflow-y-auto rounded-3xl bg-background p-0 text-foreground backdrop:bg-black/80">
           <motion.div
             className={`relative bg-background rounded-3xl shadow-2xl max-w-6xl w-full ${
-              caseStudy ? "min-h-[500px]" : "h-3/4"
+              caseStudy ? "min-h-[500px]" : "h-[72dvh]"
             } flex flex-col md:flex-row overflow-hidden border border-border/60`}
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e: React.MouseEvent) => e.stopPropagation()}
           >
             {/* Close Button */}
             <button
@@ -82,9 +85,9 @@ export default function ImageModal({
                 <Image
                   src={imageUrl || "/placeholder.svg"}
                   alt={title}
-                  layout="fill"
-                  objectFit="contain"
-                  className="transition-transform duration-100 ease-out p-4"
+                  fill
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  className="object-contain transition-transform duration-100 ease-out p-4"
                   style={{ transform: `scale(${zoomLevel})`, transformOrigin: "center center" }}
                 />
               </div>
@@ -204,7 +207,7 @@ export default function ImageModal({
               </div>
             )}
           </motion.div>
-        </motion.div>
+        </dialog>
       )}
     </AnimatePresence>
   )

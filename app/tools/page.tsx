@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useMemo } from "react"
+import { useState, useMemo } from "react"
 import Link from "next/link"
 
 const TOOLS = [
@@ -88,95 +88,21 @@ const TOOLS = [
     url: '/tools/color-contrast-checker',
     features: ['معيار WCAG 2.1 AA/AAA', 'تباين نصوص ورسومات', 'اقتراحات للألوان البديلة', 'حفظ الألوان المفضلة']
   },
-  {
-    id: 'social-sizes-guide',
-    name: 'دليل مقاسات السوشيال',
-    desc: 'جميع مقاسات الصور والفيديوهات لكل منصات التواصل الاجتماعي في مكان واحد. محدّث باستمرار مع أحدث التغييرات.',
-    cat: 'content',
-    badge: 'popular',
-    color: '#F59E0B',
-    colorDim: 'rgba(245,158,11,0.06)',
-    icon: 'fas fa-images',
-    url: '#',
-    features: ['Instagram, TikTok, X', 'مقاسات الإعلانات', 'قوالب جاهزة للتحميل', 'تحديثات فورية']
-  },
-  {
-    id: 'unit-converter',
-    name: 'محول الوحدات للمصممين',
-    desc: 'حوّل بين pt و px و rem و em و dp بضغطة واحدة. أدوات مخصصة لسير عمل المصممين والمطوّرين.',
-    cat: 'dev',
-    badge: null,
-    color: '#8B5CF6',
-    colorDim: 'rgba(139,92,246,0.06)',
-    icon: 'fas fa-ruler-combined',
-    url: '#',
-    features: ['pt / px / rem / em / dp', 'كثافة الشاشة (1x-3x)', 'جدول مقارنة شامل', 'نسخ فوري']
-  },
-  {
-    id: 'shadow-generator',
-    name: 'مولّد الظلال CSS',
-    desc: 'أنشئ ظلال CSS معقدة ومتعددة الطبقات بواجهة مرئية مباشرة. شاهد النتيجة فوراً وانسخ الكود الجاهز.',
-    cat: 'dev',
-    badge: 'new',
-    color: '#2563EB',
-    colorDim: 'rgba(37,99,235,0.06)',
-    icon: 'fas fa-clone',
-    url: '#',
-    features: ['ظلال متعددة الطبقات', 'معاينة فورية', 'أشكال مختلفة', 'تصدير CSS / Tailwind']
-  },
-  {
-    id: 'typography-scaler',
-    name: 'منسّق الخطوط المتناسق',
-    desc: 'أنشئ نظام خطوط متناسق بناءً على نسبة ثابتة. اختر حجماً أساسياً واحصل على كل الأحجام المتدرجة.',
-    cat: 'design',
-    badge: 'beta',
-    color: '#EC4899',
-    colorDim: 'rgba(236,72,153,0.06)',
-    icon: 'fas fa-text-height',
-    url: '#',
-    features: ['نسبة متناسقة (Modular Scale)', 'معاينة نصية حية', 'تصدير CSS Variables', 'أحجام مخصصة للاستجابة']
-  },
-  {
-    id: 'meta-tag-generator',
-    name: 'مولّد وسوم SEO',
-    desc: 'أنشئ وسوم meta كاملة لصفحاتك: عنوان، وصف، Open Graph، Twitter Cards، وبيانات منظّمة JSON-LD.',
-    cat: 'dev',
-    badge: 'beta',
-    color: '#10B981',
-    colorDim: 'rgba(16,185,129,0.06)',
-    icon: 'fas fa-code',
-    url: '#',
-    features: ['Open Graph كامل', 'Twitter Cards', 'JSON-LD Schema', 'معاينة في جوجل']
-  }
+  ...[
+    ['medical-roi-calculator', 'حاسبة عائد التسويق الطبي', 'تقدير عائد حملات العيادات حسب المدخلات.', 'marketing', 'fas fa-calculator'],
+    ['brand-audit', 'تقييم الهوية البصرية', 'راجع اتساق علامتك وحدد ما يحتاج إلى تطوير.', 'marketing', 'fas fa-check'],
+    ['palette-generator', 'مولّد لوحات الألوان', 'اختر ألوانًا متناسقة لمشروعك.', 'design', 'fas fa-palette'],
+    ['instagram-grid-splitter', 'تقسيم صور إنستغرام', 'قسّم صورة إلى منشورات متجاورة لشبكة حسابك.', 'design', 'fas fa-th'],
+  ].map(([id, name, desc, cat, icon]) => ({
+    id, name, desc, cat, icon, url: '/tools/' + id, features: [], badge: '',
+    color: '#2563eb', colorDim: 'rgba(37,99,235,0.08)',
+  })),
 ]
 
 export default function ToolsIndex() {
   const [currentCat, setCurrentCat] = useState("all")
   const [searchQuery, setSearchQuery] = useState("")
   
-  // Stats Animation
-  const [toolsCount, setToolsCount] = useState(0)
-  const [usersCount, setUsersCount] = useState(0)
-  
-  useEffect(() => {
-    // Basic counter animations
-    let t = 0
-    const tTimer = setInterval(() => {
-      t += 1
-      if (t >= 8) { t = 8; clearInterval(tTimer) }
-      setToolsCount(t)
-    }, 50)
-    
-    let u = 0
-    const uTimer = setInterval(() => {
-      u += 300
-      if (u >= 12000) { u = 12000; clearInterval(uTimer) }
-      setUsersCount(u)
-    }, 30)
-
-    return () => { clearInterval(tTimer); clearInterval(uTimer); }
-  }, [])
-
   const filteredTools = useMemo(() => {
     let res = TOOLS
     if (currentCat !== "all") {
@@ -192,23 +118,6 @@ export default function ToolsIndex() {
     }
     return res
   }, [currentCat, searchQuery])
-
-  // Subscription Logic
-  const [email, setEmail] = useState("")
-  const [subState, setSubState] = useState<"idle"|"loading"|"success"|"error">("idle")
-
-  const handleSubscribe = () => {
-    if (!email || !email.includes("@") || !email.includes(".")) {
-      setSubState("error")
-      return
-    }
-    setSubState("loading")
-    setTimeout(() => {
-      setSubState("success")
-      setEmail("")
-      setTimeout(() => setSubState("idle"), 3000)
-    }, 1200)
-  }
 
   const getPreviewDecoration = (id: string, color: string, dimColor: string) => {
     switch (id) {
@@ -286,7 +195,8 @@ export default function ToolsIndex() {
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <style>{`
+      {/* Static CSS only. Raw style text must match across SSR and hydration. */}
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
         .tools-root {
           --blue: #2563EB; --blue-light: #60A5FA; --blue-dim: rgba(37,99,235,0.06);
@@ -363,7 +273,7 @@ export default function ToolsIndex() {
 
         .cta-section { position: relative; overflow: hidden; background: linear-gradient(160deg, #0F172A 0%, #1E293B 50%, #0F172A 100%); border-radius: 28px; }
         .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 400px 300px at 20% 50%, rgba(37,99,235,0.15), transparent), radial-gradient(ellipse 300px 250px at 80% 30%, rgba(236,72,153,0.1), transparent), radial-gradient(ellipse 250px 200px at 50% 80%, rgba(16,185,129,0.08), transparent); pointer-events: none; }
-      `}</style>
+      ` }} />
       
       <div className="tools-root relative">
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none' }}>
@@ -373,25 +283,7 @@ export default function ToolsIndex() {
           <div className="orb orb-4"></div>
         </div>
 
-        {/* Navbar */}
-        <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-10 py-4" style={{ background: 'rgba(250,251,255,0.82)', backdropFilter: 'blur(28px)', WebkitBackdropFilter: 'blur(28px)', borderBottom: '1px solid var(--border)' }}>
-          <Link href="/" className="flex items-center gap-3" style={{ textDecoration: 'none' }}>
-            <div className="tag-logo"><span></span><span></span><span></span><span></span></div>
-            <span className="font-dm font-bold text-base tracking-tight" style={{ color: 'var(--blue)' }}>TAG STUDIO</span>
-          </Link>
-          <div className="flex items-center gap-3">
-            <a href="https://www.wearetagstudio.com" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 hover:scale-105" style={{ color: 'var(--txt2)', border: '1px solid var(--border)', textDecoration: 'none' }}>
-              <i className="fas fa-globe text-[10px]"></i>الموقع الرسمي
-            </a>
-            <a href="#tools" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg" style={{ background: 'var(--blue)', color: '#fff', boxShadow: '0 2px 12px rgba(37,99,235,0.25)', textDecoration: 'none' }}>
-              <i className="fas fa-grid-2 text-xs"></i>
-              استكشف الأدوات
-            </a>
-          </div>
-        </nav>
-
-        <main className="relative z-10 pt-32 pb-12 md:pt-44 md:pb-20">
-          
+        <div className="relative z-10 pt-12 pb-12 md:pt-20">
           {/* Header */}
           <header className="px-6 text-center max-w-4xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium mb-8" style={{ background: 'var(--blue-dim)', color: 'var(--blue)', border: '1px solid rgba(37,99,235,0.12)' }}>
@@ -412,30 +304,7 @@ export default function ToolsIndex() {
             </div>
           </header>
 
-          {/* Stats */}
-          <section className="px-4 md:px-8 max-w-4xl mx-auto mb-16">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="stat-card">
-                <div className="font-dm font-bold text-2xl md:text-3xl brand-gradient">{toolsCount}</div>
-                <div className="text-[11px] mt-1.5" style={{ color: 'var(--txt3)' }}>أداة متاحة</div>
-              </div>
-              <div className="stat-card">
-                <div className="font-dm font-bold text-2xl md:text-3xl" style={{ color: 'var(--green)' }}>
-                  {usersCount >= 1000 ? (usersCount/1000).toFixed(usersCount >= 12000 ? 0 : 1) + 'K' : usersCount}+
-                </div>
-                <div className="text-[11px] mt-1.5" style={{ color: 'var(--txt3)' }}>مستخدم شهرياً</div>
-              </div>
-              <div className="stat-card">
-                <div className="font-dm font-bold text-2xl md:text-3xl" style={{ color: 'var(--yellow)' }}>100%</div>
-                <div className="text-[11px] mt-1.5" style={{ color: 'var(--txt3)' }}>مجاني تماماً</div>
-              </div>
-              <div className="stat-card">
-                <div className="font-dm font-bold text-2xl md:text-3xl" style={{ color: 'var(--pink)' }}>0</div>
-                <div className="text-[11px] mt-1.5" style={{ color: 'var(--txt3)' }}>حاجة لتسجيل</div>
-              </div>
-            </div>
-          </section>
-
+          <p className="mb-8 text-center">{TOOLS.length} أداة متاحة</p>
           {/* Filters */}
           <section id="tools" className="px-4 md:px-8 max-w-7xl mx-auto mb-10 scroll-mt-32">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -444,8 +313,6 @@ export default function ToolsIndex() {
                   { id: 'all', label: 'الكل' },
                   { id: 'marketing', label: 'تسويق' },
                   { id: 'design', label: 'تصميم' },
-                  { id: 'dev', label: 'تطوير' },
-                  { id: 'content', label: 'محتوى' }
                 ].map(c => (
                   <button 
                     key={c.id} 
@@ -459,7 +326,7 @@ export default function ToolsIndex() {
               <div className="search-box">
                 <input 
                   type="text" 
-                  placeholder="ابحث عن أداة..." 
+                  aria-label="ابحث عن أداة" placeholder="ابحث عن أداة..."
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                 />
@@ -523,55 +390,11 @@ export default function ToolsIndex() {
             )}
           </section>
 
-          {/* CTA Section */}
-          <section className="px-4 md:px-8 max-w-5xl mx-auto pb-24">
-            <div className="cta-section p-10 md:p-16 text-center">
-              <div className="relative z-10">
-                <div className="inline-flex items-center gap-2 mb-6">
-                  <div className="tag-logo" style={{ width: 28, height: 28 }}>
-                    <span style={{ width: 14, height: 3.5, borderRadius: 1.75 }}></span>
-                    <span style={{ width: 14, height: 3.5, borderRadius: 1.75 }}></span>
-                    <span style={{ width: 14, height: 3.5, borderRadius: 1.75 }}></span>
-                    <span style={{ width: 14, height: 3.5, borderRadius: 1.75 }}></span>
-                  </div>
-                  <span className="font-dm font-bold text-xs tracking-tight" style={{ color: 'var(--blue-light)' }}>TAG STUDIO</span>
-                </div>
-                <h2 className="text-2xl md:text-4xl font-black mb-4 text-white leading-tight">عندنا أدوات كتير تانية<br/>جاري تطويرها</h2>
-                <p className="text-sm md:text-base font-light leading-relaxed max-w-lg mx-auto mb-8" style={{ color: 'rgba(255,255,255,0.5)' }}>
-                  أشترك في القائمة البريدية عشان تكون أول واحد يجرب الأدوات الجديدة مباشرة عند إطلاقها.
-                </p>
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto">
-                  <input 
-                    type="email" 
-                    placeholder="بريدك الإلكتروني" 
-                    value={email}
-                    onChange={e => setEmail(e.target.value)}
-                    onKeyDown={e => e.key === 'Enter' && handleSubscribe()}
-                    className="w-full sm:flex-1 px-5 py-3.5 rounded-xl text-sm font-tajawal outline-none transition-all duration-300" 
-                    style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.1)', color: '#fff' }}
-                  />
-                  <button 
-                    onClick={handleSubscribe}
-                    disabled={subState === "loading"}
-                    className="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-xl flex items-center justify-center gap-2" 
-                    style={{ background: subState === "success" ? 'var(--green)' : 'var(--blue)', color: '#fff', border: 'none', cursor: 'pointer' }}
-                  >
-                    {subState === "loading" ? (
-                      <><i className="fas fa-spinner fa-spin text-xs"></i> جاري الإرسال...</>
-                    ) : subState === "success" ? (
-                      <><i className="fas fa-check text-xs"></i> تم الاشتراك</>
-                    ) : (
-                      <>أشترك الآن <i className="fas fa-arrow-left text-xs"></i></>
-                    )}
-                  </button>
-                </div>
-                {subState === "error" && <div className="mt-3 text-xs font-medium" style={{ color: 'var(--pink)' }}>يرجى إدخال بريد إلكتروني صحيح</div>}
-                {subState === "success" && <div className="mt-3 text-xs font-medium" style={{ color: 'var(--green)' }}>تم الاشتراك بنجاح! شكراً لك.</div>}
-              </div>
-            </div>
+          <section className="mx-auto max-w-3xl px-5 pb-16 text-center">
+            <h2 className="text-2xl font-bold">هل تحتاج إلى تطبيق هذه الأفكار على هويتك؟</h2>
+            <Link href="/#contact-form" className="apple-button mt-5 inline-block px-6 py-3">اطلب عرض سعر للتصميم</Link>
           </section>
-
-        </main>
+        </div>
 
         <footer className="relative z-10 px-6 py-8 text-center" style={{ borderTop: '1px solid var(--border)' }}>
           <div className="flex items-center justify-center gap-2.5 mb-3">

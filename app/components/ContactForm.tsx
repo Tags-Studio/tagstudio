@@ -1,35 +1,112 @@
 "use client"
 
-import { useState } from "react"
-import { motion } from "framer-motion"
+import { useRef, useState } from "react"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import * as z from "zod"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import type { z } from "zod"
 import { submitContactForm } from "@/actions/contact"
+import { inquirySchema, offerings, whatsappUrl } from "@/lib/inquiries"
+import { leadEvent } from "@/lib/lead-events"
+import { useLanguage } from "@/context/LanguageContext"
 
-const services = ["تصميم هوية بصرية", "تصميم شعار", "تصميمات سوشيال ميديا", "تصميم مطبوعات", "موشن جرافيك", "تصميم موقع", "خدمة أخرى"]
-const formSchema = z.object({ name: z.string().min(2, "الاسم يجب أن يكون على الأقل حرفين."), email: z.string().email("يرجى إدخال بريد إلكتروني صحيح."), phoneNumber: z.string().min(8, "يرجى إدخال رقم هاتف أو واتساب صحيح."), service: z.string().min(1, "اختر الخدمة المطلوبة."), message: z.string().min(10, "اكتب نبذة مختصرة عن مشروعك.") })
-type FormValues = z.infer<typeof formSchema>
+type FormValues = z.infer<ReturnType<typeof inquirySchema>>
 
 export default function ContactForm() {
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submissionStatus, setSubmissionStatus] = useState<{ success: boolean; message: string } | null>(null)
-  const form = useForm<FormValues>({ resolver: zodResolver(formSchema), defaultValues: { name: "", email: "", phoneNumber: "", service: "", message: "" } })
-  async function onSubmit(values: FormValues) {
-    setIsSubmitting(true); setSubmissionStatus(null)
+  const { language, dir, t } = useLanguage()
+  const en = language === "en"
+  const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+  const started = useRef(false)
+  const { register, reset, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
+    resolver: zodResolver(inquirySchema(en)),
+  })
+
+  async function send(values: FormValues) {
+    setStatus("idle")
     try {
-      const data = new FormData(); Object.entries(values).forEach(([k,v]) => data.append(k,v))
+      const data = new FormData()
+      for (const [key, value] of Object.entries(values)) data.append(key, value)
       const result = await submitContactForm(data)
-      setSubmissionStatus({ success: result.success, message: result.message || (result.success ? "تم استلام طلبك بنجاح." : "حدث خطأ أثناء الإرسال.") })
-      if (result.success) form.reset()
-    } catch { setSubmissionStatus({ success: false, message: "تعذر إرسال الطلب. تواصل معنا عبر واتساب." }) }
-    finally { setIsSubmitting(false) }
+      if (result.success) {
+        leadEvent("generate_lead", "form", values.service)
+        setStatus("success")
+        reset()
+        started.current = false
+        return
+      }
+    } catch {
+      // Retain the brief on transport failure.
+    }
+    setStatus("error")
+    leadEvent("quote_error", "form", values.service)
+  }
+
+  const fieldClass = "mt-2 block w-full rounded-xl border border-slate-400 bg-background px-3 py-3 text-base font-normal text-foreground"
+  function field(name: keyof FormValues) {
+    return {
+      ...register(name),
+      id: name,
+      required: true,
+      "aria-invalid": !!errors[name],
+      "aria-describedby": errors[name] ? name + "-error" : undefined,
+      className: fieldClass,
+    }
+  }
+  function error(name: keyof FormValues) {
+    return errors[name] && <span role="alert" className="block mt-1 text-sm text-red-700 dark:text-red-300" id={name + "-error"}>{errors[name]?.message}</span>
   }
   return (
-    <section id="contact-form" className="bg-background py-20"><div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8"><motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 text-center"><p className="font-semibold text-primary">ابدأ مشروعك</p><h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">احكِ لنا عن مشروعك</h2><p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-muted-foreground">أرسل التفاصيل الأساسية وسنتواصل معك لمناقشة النطاق المناسب والخطوة التالية.</p></motion.div><div className="grid gap-8 rounded-3xl border border-border bg-card/40 p-6 shadow-sm lg:grid-cols-[0.8fr_1.2fr] lg:p-10"><aside className="rounded-2xl bg-background/70 p-6"><h3 className="text-xl font-bold text-foreground">ماذا يحدث بعد الإرسال؟</h3><ol className="mt-6 space-y-5 text-sm leading-7 text-muted-foreground"><li><strong className="text-foreground">1. نراجع الطلب:</strong> نفهم الخدمة والهدف والاحتياج الأساسي.</li><li><strong className="text-foreground">2. نتواصل معك:</strong> نستكمل التفاصيل ونقترح نطاق العمل الأنسب.</li><li><strong className="text-foreground">3. تستلم عرضًا واضحًا:</strong> يشمل المخرجات والمدة والتكلفة وشروط التنفيذ.</li></ol><a href="https://wa.me/201009215131?text=مرحبًا%20تاج%20ستوديو،%20أريد%20الاستفسار%20عن%20خدماتكم" target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex font-semibold text-primary hover:underline">تفضل التواصل عبر واتساب؟</a></aside><Form {...form}><form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5"><div className="grid gap-5 sm:grid-cols-2"><FormField control={form.control} name="name" render={({ field }) => <FormItem><FormLabel>الاسم</FormLabel><FormControl><Input autoComplete="name" placeholder="الاسم الكامل" {...field} /></FormControl><FormMessage /></FormItem>} /><FormField control={form.control} name="phoneNumber" render={({ field }) => <FormItem><FormLabel>الهاتف أو واتساب</FormLabel><FormControl><Input autoComplete="tel" inputMode="tel" placeholder="+966 أو +20" {...field} /></FormControl><FormMessage /></FormItem>} /></div><FormField control={form.control} name="email" render={({ field }) => <FormItem><FormLabel>البريد الإلكتروني</FormLabel><FormControl><Input type="email" autoComplete="email" placeholder="name@company.com" {...field} /></FormControl><FormMessage /></FormItem>} /><FormField control={form.control} name="service" render={({ field }) => <FormItem><FormLabel>الخدمة المطلوبة</FormLabel><FormControl><select {...field} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"><option value="">اختر الخدمة</option>{services.map((service) => <option key={service} value={service}>{service}</option>)}</select></FormControl><FormMessage /></FormItem>} /><FormField control={form.control} name="message" render={({ field }) => <FormItem><FormLabel>نبذة عن المشروع</FormLabel><FormControl><Textarea placeholder="ما طبيعة النشاط؟ وما الذي تريد تنفيذه؟" className="min-h-[140px]" {...field} /></FormControl><FormMessage /></FormItem>} /><Button type="submit" className="w-full" disabled={isSubmitting}>{isSubmitting ? "جاري إرسال الطلب..." : "إرسال طلب المشروع"}</Button><p className="text-center text-xs leading-6 text-muted-foreground">بإرسال النموذج، أنت توافق على <a href="/privacy-policy" className="underline hover:text-primary">سياسة الخصوصية</a>.</p>{submissionStatus && <div role="status" className={`rounded-xl p-4 text-center text-sm ${submissionStatus.success ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300" : "bg-red-500/10 text-red-700 dark:text-red-300"}`}>{submissionStatus.message}</div>}</form></Form></div></div></section>
+    <section id="contact-form" lang={language} dir={dir} className="mx-auto max-w-5xl px-5 py-10 lg:py-16">
+      <div className="grid items-start gap-7 rounded-3xl border bg-card p-5 sm:p-9 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <h2 className="text-3xl font-bold leading-snug">{en ? "Request a project quote" : "اطلب عرض سعر لمشروعك"}</h2>
+          <p className="mt-4 leading-8 text-muted-foreground">
+            {en ? "Tell us what you need, where it will be used and your target date. We’ll confirm scope, timing and cost with you."
+              : "اذكر ما تحتاجه، وأين ستستخدم التصميم، وموعد التسليم المطلوب. نراجع التفاصيل معك لتحديد المخرجات والمدة والتكلفة."}
+          </p>
+          <a className="mt-4 inline-block font-bold text-primary underline underline-offset-4" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            {en ? "Prefer WhatsApp? Start a chat" : "تفضّل واتساب؟ ابدأ محادثة"}
+          </a>
+        </div>
+        <form noValidate className="grid gap-4 text-sm font-semibold"
+          onChange={() => {
+            setStatus("idle")
+            if (!started.current) {
+              started.current = true
+              leadEvent("quote_start", "form")
+            }
+          }}
+          onSubmit={handleSubmit(send, () => setStatus("idle"))}>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label>{t.contact.nameLabel}<input {...field("name")} autoComplete="name" maxLength={100} />{error("name")}</label>
+            <label>{t.contact.phoneLabel}<input {...field("phoneNumber")} autoComplete="tel" type="tel" dir="ltr" maxLength={32} />{error("phoneNumber")}</label>
+          </div>
+          <label>{t.contact.emailLabel}<input {...field("email")} type="email" autoComplete="email" dir="ltr" maxLength={254} />{error("email")}</label>
+          <label>{t.contact.serviceLabel}
+            <select {...field("service")} defaultValue="">
+              <option value="">{t.contact.servicePlaceholder}</option>
+              {Object.entries(offerings).map(([key, labels]) => <option key={key} value={key}>{labels[en ? 1 : 0]}</option>)}
+            </select>{error("service")}
+          </label>
+          <label>{t.contact.messageLabel}
+            <textarea {...field("message")} rows={4} maxLength={4000} placeholder={en ? "Project, market, deliverables and deadline" : "النشاط والسوق والمخرجات والموعد المطلوب"} />
+            {error("message")}
+          </label>
+          <button type="submit" className="apple-button py-3 disabled:opacity-60" disabled={isSubmitting}>
+            {isSubmitting ? (en ? "Sending…" : "جارٍ الإرسال…") : (en ? "Send quote request" : "إرسال طلب عرض السعر")}
+          </button>
+          <p className="text-center text-xs leading-6 text-muted-foreground">
+            {en ? "By submitting you agree to our " : "بإرسال الطلب، أنت توافق على "}
+            <a href="/privacy-policy" className="underline">{en ? "privacy policy (Arabic)" : "سياسة الخصوصية"}</a>
+          </p>
+          <div role="status" aria-live="polite">
+            {status === "success" && (en ? "Request received. We’ll contact you to confirm the details." : "استلمنا طلبك وسنتواصل معك لتأكيد التفاصيل.")}
+            {status === "error" && <p className="text-red-700 dark:text-red-300">
+              {en ? "Couldn’t send. Try again or " : "تعذّر الإرسال. حاول مرة أخرى أو "}
+              <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="underline">{en ? "contact us on WhatsApp" : "تواصل عبر واتساب"}</a>.
+            </p>}
+          </div>
+        </form>
+      </div>
+    </section>
   )
 }

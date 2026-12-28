@@ -1,3 +1,4 @@
+import { articleBody } from "@/lib/article-body"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { blogPosts } from "@/lib/blogData"
@@ -12,6 +13,14 @@ interface Props {
 const baseUrl = "https://www.wearetagstudio.com"
 
 export const revalidate = 86400
+
+const editorialTitles: Record<string, string> = {
+  "asaar-tasmim-huwiya-basariya-2026": "أسعار باقات الهوية البصرية في السعودية ومصر 2026",
+  "asaar-tasmim-huwiya-basariya-saudi-misr-2026": "تكلفة الهوية البصرية في السعودية ومصر 2026",
+  "tasmim-olab-tamoor-taghleef-saudi": "دليل تصميم علب التمور للمصانع السعودية",
+  "dalil-tasmim-profile-sharika": "دليل إعداد وتصميم بروفايل الشركة",
+  "tasmim-howia-basaria-mataem-cafes": "دليل تصميم هوية مطعم أو مقهى",
+}
 
 function getSeoTitle(title: string): string {
   // If title is already short enough to fit inside 60 characters with layout template (which adds " | تاج ستوديو" -> 13 chars)
@@ -61,8 +70,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const canonical = `${baseUrl}/blog/${post.slug}`
-  const seoTitle = getSeoTitle(post.title)
+  const seoTitle = editorialTitles[post.slug] || getSeoTitle(post.title)
   const seoDesc = getSeoDescription(post.excerpt)
+  const author = post.author.split(" — ")[0]
 
   return {
     title: seoTitle,
@@ -75,8 +85,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ],
     authors: [
       {
-        name: "فريق تاج ستوديو",
-        url: `${baseUrl}/about`,
+        name: author,
       },
     ],
     alternates: {
@@ -97,7 +106,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "تاج ستوديو",
       publishedTime: post.date,
       modifiedTime: post.date,
-      authors: ["فريق تاج ستوديو"],
+      authors: [author],
     },
     twitter: {
       card: "summary_large_image",
@@ -138,11 +147,8 @@ export default function BlogPostPage({ params }: Props) {
     inLanguage: "ar",
     author: {
       "@type": "Person",
-      name: "فريق تاج ستوديو",
-      url: `${baseUrl}/about`,
-      worksFor: {
-        "@id": `${baseUrl}/#organization`,
-      },
+      name: post.author.split(" — ")[0],
+      jobTitle: post.author.split(" — ")[1],
     },
     publisher: {
       "@type": "Organization",
@@ -200,7 +206,7 @@ export default function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <ArticleClient post={post} />
+      <ArticleClient post={{ ...post, content: articleBody(post.content) }} />
     </>
   )
 }

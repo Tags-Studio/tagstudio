@@ -1,3 +1,5 @@
+import Link from "next/link"
+import { locations } from "@/lib/locationsData"
 import type { Metadata } from "next"
 import AboutUs from "../components/AboutUs"
 
@@ -43,6 +45,14 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
       <AboutUs />
+      <section className="mx-auto max-w-5xl px-6 pb-16">
+        <h2 className="text-2xl font-bold">خدمات التصميم حسب المدينة</h2>
+        <ul className="mt-5 flex flex-wrap gap-5">
+          {locations.map(({ slug, city }) => (
+            <li key={slug}><Link className="font-semibold text-primary underline" href={`/locations/${slug}`}>{city}</Link></li>
+          ))}
+        </ul>
+      </section>
     </>
   )
 }

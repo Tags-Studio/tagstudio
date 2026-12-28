@@ -4,7 +4,7 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import Image from "next/image"
 import ImageModal from "./ImageModal"
-import { getProjectsByServiceSlug, ProjectItem } from "@/lib/portfolioData"
+import { getProjectsByServiceSlug, relatedFormats, ProjectItem } from "@/lib/portfolioData"
 
 interface Props {
   serviceSlug: string
@@ -16,7 +16,13 @@ export default function ServicePortfolioGrid({ serviceSlug, serviceTitle }: Prop
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
 
-  if (projects.length === 0) return null
+  if (projects.length === 0) return (
+    <section id="service-portfolio" className="mx-auto max-w-3xl px-6 py-14 text-center">
+      <h2 className="text-2xl font-bold">ما الذي تحتاج إلى رؤيته قبل التعاقد؟</h2>
+      <p className="my-4">اذكر نوع النشاط والمخرجات المطلوبة لنعرض ما يتوفر من نماذج مناسبة ومصرّح بمشاركتها.</p>
+      <a href="/#contact-form" className="font-bold text-primary underline">اطلب نموذجًا يناسب مشروعك</a>
+    </section>
+  )
 
   const openModal = (project: ProjectItem) => {
     setSelectedProject(project)
@@ -40,11 +46,11 @@ export default function ServicePortfolioGrid({ serviceSlug, serviceTitle }: Prop
         >
           <p className="font-semibold text-primary">معرض الأعمال</p>
           <h2 className="mt-2 text-3xl font-bold text-foreground sm:text-4xl">
-            نماذج أعمالنا في {serviceTitle}
+            {relatedFormats[serviceSlug] ?? `نماذج أعمالنا في ${serviceTitle}`}
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            استعرض التنوع والإتقان البصري في مشاريعنا المنجزة لعملائنا في السعودية ومصر.
-          </p>
+          {serviceSlug === "dates-packaging-design" && (
+            <a href="/lp/dates-packaging" className="mt-5 inline-block font-semibold text-primary underline">استكشف علب تمور الأمين بالتفصيل</a>
+          )}
         </motion.div>
 
         <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -59,8 +65,8 @@ export default function ServicePortfolioGrid({ serviceSlug, serviceTitle }: Prop
                 transition={{ duration: 0.4 }}
                 className="bg-background rounded-3xl shadow-lg overflow-hidden border border-border/80 hover:border-primary/30 transition-all duration-300 group"
               >
-                <div
-                  className="relative aspect-[4/3] overflow-hidden bg-muted cursor-pointer"
+                <button type="button" aria-label={`معاينة ${project.title}`}
+                  className="block w-full relative aspect-[4/3] overflow-hidden bg-muted cursor-pointer"
                   onClick={() => openModal(project)}
                 >
                   <Image
@@ -68,14 +74,14 @@ export default function ServicePortfolioGrid({ serviceSlug, serviceTitle }: Prop
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="object-contain transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                     <span className="text-white text-sm font-semibold bg-primary/90 backdrop-blur-sm px-4 py-2 rounded-full">
-                      تعديل ومعاينة الصورة 🔍
+                      معاينة الصورة
                     </span>
                   </div>
-                </div>
+                </button>
 
                 <div className="p-6">
                   <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">

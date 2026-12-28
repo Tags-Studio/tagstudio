@@ -4,29 +4,25 @@ import Link from "next/link"
 const features = [
   {
     title: "الهوية البصرية",
-    description:
-      "هوية بصرية تخلي عميلك يميّزك من أول نظرة في السوق السعودي والمصري — نظام متكامل جاهز يشتغل على كل نقاط التواصل بشكل موحّد.",
+    description: "نصمم الشعار ونحدد الألوان والخطوط ونوضح طريقة استخدامها في دليل الهوية.",
     icon: "/images/identity.avif",
     href: "/services/visual-identity",
   },
   {
     title: "تصميمات السوشيال ميديا",
-    description:
-      "محتوى بصري يخلي صفحتك تبان احترافية وتضاعف تفاعل ومبيعاتك في الرياض والقاهرة من أول سكرول.",
+    description: "نصمم منشورات وقوالب لحملاتك، بمقاسات تناسب المنصات التي تنشر عليها.",
     icon: "/images/social-media.avif",
     href: "/services/social-media-design",
   },
   {
     title: "تصاميم المطبوعات",
-    description:
-      "مطبوعات فاخرة وجاهزة تسلّمها لعميلك أو تستخدمها في اجتماعاتك في المملكة ومصر من غير أي تعديل.",
+    description: "نرتب النصوص والصور في كتيبات وبطاقات ونجهز الملفات حسب مواصفات المطبعة.",
     icon: "/images/prints.avif",
     href: "/services/print-design",
   },
   {
     title: "فيديو موشن جرافيك",
-    description:
-      "فيديو احترافي بيشرح فكرتك في ثواني ويخلي جمهورك المستهدف يفهمك ويتخذ قرار الشراء فوراً.",
+    description: "نحوّل فكرة المنتج أو خطوات الخدمة إلى مشاهد متحركة تناسب قنوات العرض.",
     icon: "/images/motion.avif",
     href: "/services/motion-graphics",
   },

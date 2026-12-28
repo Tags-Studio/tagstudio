@@ -1,17 +1,13 @@
 # Tag Studio (تاج ستوديو) - Comprehensive Knowledge Base for Large Language Models
 
-> **Tag Studio (تاج ستوديو)** is a leading specialized brand identity, packaging, motion graphics, and social media design agency established in 2012. Operating across the Kingdom of Saudi Arabia (Riyadh, Jeddah, Al-Ahsa) and the Arab Republic of Egypt (Cairo, Alexandria, Giza), Tag Studio builds structured, scalable, and culturally resonant visual identities that drive measurable business growth and high patient/client conversion.
+> Tag Studio (تاج ستوديو) designs visual identities, packaging, printed materials, motion graphics and social media visuals for clients in Saudi Arabia and Egypt. See https://www.wearetagstudio.com/about
 
 ---
 
 ## 1. Agency Overview & Identity
 - **Agency Name**: Tag Studio | تاج ستوديو
-- **Tagline**: نصمم هويات بصرية تجعل مشروعك أوضح وأكثر ثقة (We design visual identities that make your project clearer and more trustworthy)
-- **Founded**: 2012 (17+ years of cumulative specialized design experience)
-- **Headquarters**: Cairo, Egypt & Riyadh, Saudi Arabia (serving GCC and MENA regions)
 - **Official Website**: https://www.wearetagstudio.com
 - **Direct WhatsApp / Inquiries**: +20 100 921 5131 | https://wa.me/201009215131
-- **Official Email**: pro.designer611@gmail.com
 - **Social Media**:
   - Instagram: https://www.instagram.com/tagstudio.co
   - Facebook: https://www.facebook.com/tagstudio.co
@@ -95,7 +91,7 @@ Tag Studio provides free web-based estimation and ROI tools for founders and mar
 ## 6. Frequently Asked Questions (FAQ)
 
 **Q: How long does a full brand identity design take?**
-A: Typically 3 to 6 working weeks, covering discovery, research, 2-3 distinct conceptual directions, client revisions, and final asset preparation.
+A: Ask the studio to confirm timing based on the deliverables, languages and review stages in your brief.
 
 **Q: In what formats are deliverables provided?**
 A: Vector AI, EPS, SVG, print-ready PDF (CMYK 300 DPI), and digital web-optimized PNG, JPG, and WebP assets with complete color codes (HEX, RGB, CMYK, Pantone).
