@@ -850,44 +850,19 @@ export default function ZaatarCaseStudy() {
         </FadeIn>
       </section>
 
-      {/* ── Client Testimonial ── */}
-      <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
-            Client Words
+      {/* ── Related service ── */}
+      <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-[#273127] p-8 text-white sm:p-12">
+          <h2 className="text-2xl font-bold sm:text-3xl">هل تخطط لهوية أو تغليف مطعمك؟</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-white/90">
+            يوضح هذا المشروع كيف تعمل الألوان والخطوط والشعار عبر تطبيقات مختلفة، من أكياس وعلب المطعم إلى أوراق التغليف. ابدأ بتحديد نوع العبوات والمقاسات التي يحتاجها مشروعك.
           </p>
-          <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
-            قالها العميل
-          </h2>
+          <div className="mt-6 flex flex-wrap gap-6">
+            <Link href="/services/packaging-design" className="font-bold text-[#d8e77c] underline">تصميم الباكنج والتغليف</Link>
+            <Link href="/services/restaurant-branding" className="font-bold text-[#d8e77c] underline">تصميم هوية المطاعم</Link>
+            <Link href="/#contact-form" className="font-bold text-white underline">اطلب عرض سعر لمشروعك</Link>
+          </div>
         </div>
-
-        {/* TODO: ضع اقتباساً حقيقياً من العميل بعد الحصول عليه */}
-        <FadeIn direction="up">
-          <figure className="relative overflow-hidden rounded-3xl bg-[#273127] p-10 sm:p-16 lg:p-20">
-            {/* Large decorative quote mark */}
-            <span 
-              className="absolute -left-4 -top-8 select-none font-serif text-[12rem] font-black leading-none text-[#a8b51d]/[0.08]"
-              aria-hidden="true"
-            >
-              "
-            </span>
-            
-            <blockquote className="relative text-2xl font-bold leading-relaxed text-white sm:text-3xl lg:text-4xl lg:leading-snug">
-              ما توقعنا تطلع بهذا الشكل — الأكياس والعلب بقت جزء من تجربة
-              عميلنا في المطعم، الناس بتاخد صور معاهم.
-            </blockquote>
-            
-            <div className="relative mt-10 flex items-center gap-5 border-t border-white/10 pt-8">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#a8b51d] text-xl font-bold text-neutral-900">
-                ز
-              </div>
-              <div>
-                <p className="text-lg font-bold text-white">شيف مطعم زعتر وسمسم</p>
-                <p className="mt-0.5 text-sm text-white/50">عميل تاج ستوديو — الأحساء</p>
-              </div>
-            </div>
-          </figure>
-        </FadeIn>
       </section>
 
       {/* ── Related Work ── */}

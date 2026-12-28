@@ -17,37 +17,68 @@ type Props = {
 const baseUrl = "https://www.wearetagstudio.com"
 
 const tagMethod = [
-  {
-    letter: "T",
-    title: "Target — نفهم السوق والجمهور",
-    description:
-      "نبدأ بفهم النشاط، الجمهور المستهدف، المنافسين، وأهداف المشروع حتى يكون كل قرار بصري مبنيًا على سياق حقيقي.",
-  },
-  {
-    letter: "A",
-    title: "Alignment — نوحّد الاستراتيجية والتصميم",
-    description:
-      "نحوّل الفكرة والقيم إلى اتجاه بصري واضح، ثم نراجع اتساقه مع شخصية العلامة وطريقة ظهورها أمام العملاء.",
-  },
-  {
-    letter: "G",
-    title: "Growth-ready — نبني نظامًا قابلًا للنمو",
-    description:
-      "نسلّم عناصر وملفات منظمة يمكن تطبيقها وتطويرها عبر المنصات والمطبوعات مع توسع المشروع.",
-  },
+  { letter: "T", title: "Target — نفهم الهدف والجمهور", description: "نحدد الهدف والجمهور والمخرجات المطلوبة قبل بدء التصميم." },
+  { letter: "A", title: "Alignment — نوحّد المحتوى والتصميم", description: "نراجع اتجاه التصميم مع العميل للتأكد من اتساقه مع احتياجات المشروع." },
+  { letter: "G", title: "Growth-ready — نهيئ الملفات للاستخدام", description: "نجهز الملفات للمقاسات والصيغ وقنوات الاستخدام المتفق عليها." },
 ]
 
-const fitPoints = [
-  "مشروع جديد محتاج نظام بصري واضح ومستقر من البداية.",
-  "هويتك متفرقة وتائهة بين القنوات والمقاسات المختلفة.",
-  "مخطط للتوسع وتأكيد حضورك في السوق المصري والسعودي.",
-]
+type BuyerGuide = {
+  ticker: string[]
+  brief: string[]
+  heading: string
+  formats: string[]
+  links: { href: string; label: string }[]
+  articleSlugs?: string[]
+}
 
-const notFitPoints = [
-  "عايز عنصر واحد بسرعة وبدون دراسة متكاملة لمشروعك.",
-  "مش محدد نشاطك التجاري أو طبيعة جمهورك المستهدف بعد.",
-  "عايز أرخص سعر وبس بدون اهتمام بالجودة أو الاستراتيجية.",
-]
+const buyerGuides: Record<string, BuyerGuide> = {
+  "annual-reports-design": {
+    ticker: ["التقارير السنوية", "كتيبات الجمعيات", "البيانات والإنجازات", "إنفوجرافيك", "ملفات رقمية ومطبوعة", "السعودية ومصر"],
+    heading: "ماذا نحتاج لتسعير تقريرك السنوي؟",
+    brief: ["عدد الصفحات المتوقع، ولغة التقرير (عربي أو ثنائي اللغة).", "ملف المحتوى المعتمد، الإحصائيات، الصور، والهوية البصرية الحالية.", "موعد الاعتماد والنشر، والمقاسات المطلوبة للطباعة أو التوزيع الرقمي."],
+    formats: ["PDF للعرض الرقمي", "PDF جاهز للطباعة", "نسخة ثنائية اللغة حسب الاتفاق"],
+    links: [
+      { href: "/blog/tasmim-taqreer-sanawi-jamia-khairiya", label: "دليل إعداد تقرير سنوي لجمعية خيرية" },
+      { href: "/work/agricultural-development-association-brand-identity", label: "مثال على الهوية المؤسسية لجمعية" },
+    ],
+    articleSlugs: ["tasmim-taqreer-sanawi-jamia-khairiya"],
+  },
+  "packaging-design": {
+    ticker: ["تصميم العبوات والعلب", "تغليف المنتجات", "قوالب القص", "معاينة ثلاثية الأبعاد", "ملفات الطباعة", "السعودية ومصر"],
+    heading: "ماذا نحتاج لتسعير تصميم العبوة؟",
+    brief: ["نوع المنتج وعدد الأصناف والأوزان والمقاسات المطلوبة.", "قالب القص الذي توفره المطبعة إن وجد، والمواد والتشطيبات المقترحة.", "الهوية الحالية ونصوص العبوة المعتمدة والموعد المستهدف للطباعة."],
+    formats: ["ملفات Vector للتصميم", "PDF للطباعة", "صور معاينة للعبوة"],
+    links: [
+      { href: "/services/dates-packaging-design", label: "تصميم تغليف التمور" },
+      { href: "/lp/dates-packaging", label: "شاهد نماذج علب الأمين للتمور" },
+      { href: "/work/zaatar-w-simsim-brand-identity", label: "هوية وتغليف مطعم زعتر وسمسم" },
+    ],
+    articleSlugs: ["tasmim-olab-tamoor-taghleef-saudi"],
+  },
+  "dates-packaging-design": {
+    ticker: ["علب التمور", "ملصقات المنتجات", "علب الهدايا", "قوالب القص", "ملفات الطباعة", "السعودية ومصر"],
+    heading: "ماذا نحتاج لتسعير عبوات التمور؟",
+    brief: ["الأصناف والأوزان وعدد المقاسات وتحديد التجزئة أو الهدايا.", "قالب القص ومعلومات المنتج المعتمدة من المصنع.", "مواد العبوة والتشطيبات والموعد المطلوب للطباعة."],
+    formats: ["ملف التصميم وقالب القص حسب النطاق", "PDF للطباعة", "معاينة العبوة"],
+    links: [
+      { href: "/blog/tasmim-olab-tamoor-taghleef-saudi", label: "دليل تصميم علب التمور في السعودية" },
+      { href: "/lp/dates-packaging", label: "أمثلة علب تمور الأمين" },
+      { href: "/services/packaging-design", label: "خدمة تغليف المنتجات" },
+    ],
+    articleSlugs: ["tasmim-olab-tamoor-taghleef-saudi"],
+  },
+  "visual-identity": {
+    ticker: ["الهوية البصرية", "استراتيجية العلامة", "تصميم الشعار", "دليل الهوية", "تطبيقات العلامة", "السعودية ومصر"],
+    heading: "ماذا نحتاج لتسعير هويتك البصرية؟",
+    brief: ["طبيعة النشاط والجمهور والسوق المستهدف.", "هل المشروع جديد أم تحديث لهوية قائمة؟", "التطبيقات التي تحتاجها (مطبوعات، تغليف، منصات رقمية) وموعد الإطلاق."],
+    formats: ["ملفات الشعار المتجهة", "PDF لدليل الهوية حسب النطاق", "نسخ مناسبة للويب والطباعة"],
+    links: [
+      { href: "/tasmim-huwiya-basariya-saudi", label: "خدمة الهوية البصرية للشركات في السعودية" },
+      { href: "/work/zaatar-w-simsim-brand-identity", label: "نموذج هوية مطعم زعتر وسمسم" },
+      { href: "/work/agricultural-development-association-brand-identity", label: "نموذج هوية جمعية التنمية الزراعية" },
+    ],
+  },
+}
 
 export function generateStaticParams() {
   return services.map((service) => ({
@@ -106,6 +137,8 @@ export default function ServicePage({ params }: Props) {
   const canonical = `${baseUrl}/services/${service.slug}`
 
   const hasExamples = getProjectsByServiceSlug(service.slug).length > 0
+  const guide = buyerGuides[service.slug]
+  const ticker = guide?.ticker ?? [service.shortTitle, "تحديد نطاق العمل", "تطبيقات عملية", "ملفات للاستخدام", "السعودية ومصر"]
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -232,8 +265,7 @@ export default function ServicePage({ params }: Props) {
 
                 <div className="mt-6 flex flex-wrap gap-6 font-bold text-primary underline underline-offset-4">
                   <Link href="/#contact-form">اطلب عرض سعر مكتوبًا</Link>
-                  {service.slug === "visual-identity" && <Link href="/tasmim-huwiya-basariya-saudi">باقات الهوية في السعودية</Link>}
-                  {service.slug === "dates-packaging-design" && <Link href="/lp/dates-packaging">علب تمور الأمين</Link>}
+                  {guide?.links.slice(0, 1).map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
                   {service.slug === "restaurant-branding" && <Link href="/work/zaatar-w-simsim-brand-identity">دراسة حالة زعتر وسمسم</Link>}
                 </div>
               </div>
@@ -262,27 +294,34 @@ export default function ServicePage({ params }: Props) {
           </div>
         </section>
 
-        {/* MARQUEE TICKER SECTION */}
+        {/* Service-specific scope summary; repeat is hidden from assistive technology */}
         <section className="py-6 border-b border-border bg-card/20 overflow-hidden select-none">
           <div className="flex whitespace-nowrap overflow-hidden gap-12">
-            <div className="flex shrink-0 animate-marquee items-center gap-12 text-lg font-bold text-muted-foreground">
-              <span className="flex items-center gap-3 text-foreground">✦ الهوية البصرية</span>
-              <span className="flex items-center gap-3">✦ استراتيجية العلامة</span>
-              <span className="flex items-center gap-3 text-foreground">✦ تصميم الشعار</span>
-              <span className="flex items-center gap-3">✦ دليل قواعد الهوية (Brand Guidelines)</span>
-              <span className="flex items-center gap-3 text-foreground">✦ تطبيقات التغليف والمطبوعات</span>
-              <span className="flex items-center gap-3">✦ مصر والسعودية</span>
-            </div>
-            <div aria-hidden="true" className="flex shrink-0 animate-marquee items-center gap-12 text-lg font-bold text-muted-foreground">
-              <span className="flex items-center gap-3 text-foreground">✦ الهوية البصرية</span>
-              <span className="flex items-center gap-3">✦ استراتيجية العلامة</span>
-              <span className="flex items-center gap-3 text-foreground">✦ تصميم الشعار</span>
-              <span className="flex items-center gap-3">✦ دليل قواعد الهوية (Brand Guidelines)</span>
-              <span className="flex items-center gap-3 text-foreground">✦ تطبيقات التغليف والمطبوعات</span>
-              <span className="flex items-center gap-3">✦ مصر والسعودية</span>
-            </div>
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 animate-marquee motion-reduce:animate-none items-center gap-12 text-lg font-bold text-muted-foreground">
+                {ticker.map((item) => <span key={item} className="flex items-center gap-3">✦ {item}</span>)}
+              </div>
+            ))}
           </div>
         </section>
+
+        {guide && (
+          <section className="border-b border-border bg-card/10 py-12">
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+              <div className="rounded-3xl border border-border bg-card p-6 sm:p-10">
+                <h2 className="text-2xl font-extrabold sm:text-3xl">{guide.heading}</h2>
+                <ul className="mt-5 list-disc space-y-3 pr-6 leading-8 text-muted-foreground">
+                  {guide.brief.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <p className="mt-5 leading-8">نحدد التكلفة والمدة حسب نطاق العمل والملفات التي تحتاجها، قبل بدء التنفيذ.</p>
+                <div className="mt-6 flex flex-wrap items-center gap-5">
+                  <Link href="/#contact-form" className="apple-button px-6 py-3">اطلب عرض سعر</Link>
+                  {guide.links.map((link) => <Link key={link.href} href={link.href} className="font-bold text-primary underline underline-offset-4">{link.label}</Link>)}
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* PROCESS SECTION (4 STEPS) */}
         <section className="py-24 border-b border-border bg-card/10">
@@ -290,10 +329,10 @@ export default function ServicePage({ params }: Props) {
             <div className="max-w-3xl mb-16">
               <p className="font-semibold text-primary text-sm tracking-wider uppercase">طريقة العمل — Process</p>
               <h2 className="mt-2 text-3xl font-extrabold text-foreground sm:text-5xl">
-                أربع خطوات تفصلك عن <span className="text-primary">هوية بصرية</span> جاهزة للتطبيق
+                كيف ننجز <span className="text-primary">{service.shortTitle}</span>؟
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                عملية واضحة ومدروسة تضمن أن كل قرار بصري مبني على استراتيجية، لا على ذوق عشوائي.
+                خطوات محددة توضح ما نحتاجه قبل بدء التصميم والمراجعة والتسليم.
               </p>
             </div>
 
@@ -344,7 +383,7 @@ export default function ServicePage({ params }: Props) {
                   </div>
                 </div>
                 <ul className="space-y-5">
-                  {fitPoints.map((point) => (
+                  {(guide?.brief ?? ["لديك هدف واضح ومخرجات محددة.", "تحتاج تصميمًا ملائمًا لجمهورك ومجال عملك.", "يمكنك توفير المحتوى والهوية الحالية إذا تطلب المشروع ذلك."]).map((point) => (
                     <li key={point} className="flex items-start gap-4 text-foreground text-base leading-relaxed">
                       <span className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-sm shrink-0 mt-1 font-bold">✓</span>
                       <span>{point}</span>
@@ -361,12 +400,12 @@ export default function ServicePage({ params }: Props) {
                     ✕
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-rose-800 dark:text-rose-300 tracking-wider">UNSUITABLE</span>
-                    <h3 className="text-2xl font-extrabold text-foreground">مش مناسبة لك لو...</h3>
+                    <span className="text-xs font-bold text-rose-800 dark:text-rose-300 tracking-wider">SCOPE CHECK</span>
+                    <h3 className="text-2xl font-extrabold text-foreground">نقاط نراجعها قبل الاتفاق</h3>
                   </div>
                 </div>
                 <ul className="space-y-5">
-                  {notFitPoints.map((point) => (
+                  {["إذا لم تتحدد احتياجات المشروع بعد، نبدأ بتوضيح النطاق.", "للطلبات العاجلة نراجع موعد التسليم قبل الاتفاق.", "المخرجات خارج النطاق تحتاج اتفاقًا مستقلًا."].map((point) => (
                     <li key={point} className="flex items-start gap-4 text-foreground text-base leading-relaxed">
                       <span className="w-6 h-6 rounded-full bg-rose-500/20 text-rose-400 flex items-center justify-center text-sm shrink-0 mt-1 font-bold">✕</span>
                       <span>{point}</span>
@@ -388,21 +427,19 @@ export default function ServicePage({ params }: Props) {
                   مخرجات واضحة <span className="text-primary">قابلة للاستخدام</span>
                 </h2>
                 <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                  نهاية المشروع مش بس "شعار" — تستلم منظومة كاملة جاهزة تُطبَّق على أي قناة، مطبوعة أو رقمية.
+                  يحدد نطاق المشروع المخرجات والصيغ اللازمة للاستخدام النهائي.
                 </p>
 
-                {/* Formats Badge Box */}
-                <div className="mt-8 p-6 rounded-2xl border border-border bg-card/80">
-                  <p className="text-xs font-bold text-primary mb-3 uppercase tracking-wider">صيغ الملفات المسلّمة للمشروع</p>
-                  <div className="flex flex-wrap gap-2">
-                    <span className="px-3 py-1.5 bg-background rounded-lg text-sm font-mono border border-border">.AI</span>
-                    <span className="px-3 py-1.5 bg-background rounded-lg text-sm font-mono border border-border">.EPS</span>
-                    <span className="px-3 py-1.5 bg-background rounded-lg text-sm font-mono border border-border">.PDF</span>
-                    <span className="px-3 py-1.5 bg-background rounded-lg text-sm font-mono border border-border">.SVG</span>
-                    <span className="px-3 py-1.5 bg-background rounded-lg text-sm font-mono border border-border">.PNG</span>
-                    <span className="px-3 py-1.5 bg-primary text-primary-foreground rounded-lg text-sm font-mono font-bold">+ Brand Guidelines PDF</span>
+                {guide && (
+                  <div className="mt-8 rounded-2xl border border-border bg-card/80 p-6">
+                    <p className="mb-3 text-xs font-bold text-primary">الصيغ والمخرجات حسب الاتفاق</p>
+                    <div className="flex flex-wrap gap-2">
+                      {guide.formats.map((format) => (
+                        <span key={format} className="rounded-lg border border-border bg-background px-3 py-1.5 text-sm">{format}</span>
+                      ))}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
               <div className="lg:col-span-7">
@@ -414,8 +451,7 @@ export default function ServicePage({ params }: Props) {
                       </div>
                       <div>
                         <h3 className="text-lg font-bold text-foreground">{item}</h3>
-                        <p className="text-sm text-muted-foreground mt-1">تجهيز دقيق بمواصفات قياسية للطباعة والاستخدام الرقمي.</p>
-                      </div>
+                       </div>
                     </div>
                   ))}
                 </div>
@@ -433,7 +469,7 @@ export default function ServicePage({ params }: Props) {
                 ليه <span className="text-primary">TAG</span>؟
               </h2>
               <p className="mt-4 text-lg text-muted-foreground">
-                ثلاث كلمات بيمثّلوا منهجيتنا في بناء كل هوية — من أول سؤال استراتيجي لحد آخر ملف مُسلَّم.
+                ثلاث مراحل تربط احتياج العميل بالتصميم والاستخدام النهائي.
               </p>
             </div>
 
@@ -667,15 +703,14 @@ export default function ServicePage({ params }: Props) {
         {/* RELATED ARTICLES SECTION */}
         {(() => {
           const todayStr = new Date().toISOString().split("T")[0]
-          const relatedPosts = blogPosts
-            .filter((post) =>
-              post.date <= todayStr && (
-                post.category?.includes(service.shortTitle) ||
-                post.title?.includes(service.shortTitle) ||
-                service.keywords?.some((kw) => post.title?.includes(kw) || post.excerpt?.includes(kw))
-              )
-            )
-            .slice(0, 3)
+          const publishedPosts = blogPosts.filter((post) => post.date <= todayStr)
+          const pinned = (guide?.articleSlugs ?? []).flatMap((slug) => publishedPosts.filter((post) => post.slug === slug))
+          const matched = publishedPosts.filter((post) =>
+            post.category?.includes(service.shortTitle) ||
+            post.title?.includes(service.shortTitle) ||
+            service.keywords?.some((kw) => post.title?.includes(kw) || post.excerpt?.includes(kw))
+          )
+          const relatedPosts = Array.from(new Map([...pinned, ...matched].map((post) => [post.slug, post])).values()).slice(0, 3)
 
           if (relatedPosts.length === 0) return null
 
@@ -797,12 +832,12 @@ export default function ServicePage({ params }: Props) {
                 <span>تواصل واتساب</span>
                 <span>↗</span>
               </a>
-              <a
-                href="mailto:wearetagstudio@gmail.com"
+              <Link
+                href="/#contact-form"
                 className="rounded-full border border-border px-8 py-4 text-base font-bold text-foreground transition hover:border-primary hover:text-primary"
               >
-                راسلنا بالإيميل
-              </a>
+                اطلب عرض سعر
+              </Link>
             </div>
           </div>
         </section>
