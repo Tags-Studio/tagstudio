@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { getServiceBySlug, services } from "@/lib/servicesData"
 import { blogPosts } from "@/lib/blogData"
+import { getProjectsByServiceSlug } from "@/lib/portfolioData"
 import ServicePortfolioGrid from "@/app/components/ServicePortfolioGrid"
 import CompanyProfilePage from "@/components/case-studies/CompanyProfilePage"
 
@@ -104,6 +105,7 @@ export default function ServicePage({ params }: Props) {
 
   const canonical = `${baseUrl}/services/${service.slug}`
 
+  const hasExamples = getProjectsByServiceSlug(service.slug).length > 0
   const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -112,27 +114,11 @@ export default function ServicePage({ params }: Props) {
     description: service.metaDescription,
     url: canonical,
     image: `${baseUrl}${service.image}`,
-    provider: {
-      "@id": `${baseUrl}/#organization`,
-      "@type": "ProfessionalService",
-      name: "تاج ستوديو"
-    },
+    provider: { "@id": `${baseUrl}/#organization` },
     areaServed: [
       { "@type": "Country", name: "Saudi Arabia" },
       { "@type": "Country", name: "Egypt" },
-      { "@type": "AdministrativeArea", name: "Gulf Cooperation Council" },
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: service.shortTitle,
-      itemListElement: service.deliverables.map((d, i) => ({
-        "@type": "Offer",
-        position: i + 1,
-        name: d,
-        priceCurrency: "SAR",
-        availability: "https://schema.org/InStock",
-      }))
-    }
   }
 
   const breadcrumbSchema = {
@@ -210,14 +196,6 @@ export default function ServicePage({ params }: Props) {
 
             <div className="grid lg:grid-cols-12 gap-12 items-center">
               <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 text-primary text-sm font-semibold mb-6">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                  </span>
-                  <span>متاح لمشاريع جديدة — 2026</span>
-                </div>
-
                 <h1 className="text-4xl font-extrabold leading-tight tracking-tight text-foreground sm:text-6xl lg:text-7xl">
                   {service.title}
                 </h1>
@@ -241,31 +219,22 @@ export default function ServicePage({ params }: Props) {
                     rel="noopener noreferrer"
                     className="apple-button px-8 py-4 inline-flex items-center gap-2 text-base font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-all"
                   >
-                    <span>اطلب استشارة</span>
+                    <span>استفسر عبر واتساب</span>
                     <span>↗</span>
                   </a>
                   <a
                     href="#service-portfolio"
                     className="rounded-full border border-border/80 bg-card/60 px-8 py-4 text-base font-bold text-foreground transition hover:border-primary hover:text-primary hover:bg-card"
                   >
-                    شاهد الأعمال
+                    {hasExamples ? "شاهد النماذج" : "اطلب نموذجًا"}
                   </a>
                 </div>
 
-                {/* Mini Stats Grid */}
-                <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-border/80 max-w-xl">
-                  <div>
-                    <div className="text-3xl font-extrabold text-primary sm:text-4xl">+120</div>
-                    <div className="text-sm text-muted-foreground mt-1">مشروع منجز</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-extrabold text-foreground sm:text-4xl">2-4</div>
-                    <div className="text-sm text-muted-foreground mt-1">أسابيع تسليم</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-extrabold text-foreground sm:text-4xl">EG<span className="text-primary">/</span>SA</div>
-                    <div className="text-sm text-muted-foreground mt-1">السوق العربي</div>
-                  </div>
+                <div className="mt-6 flex flex-wrap gap-6 font-bold text-primary underline underline-offset-4">
+                  <Link href="/#contact-form">اطلب عرض سعر مكتوبًا</Link>
+                  {service.slug === "visual-identity" && <Link href="/tasmim-huwiya-basariya-saudi">باقات الهوية في السعودية</Link>}
+                  {service.slug === "dates-packaging-design" && <Link href="/lp/dates-packaging">علب تمور الأمين</Link>}
+                  {service.slug === "restaurant-branding" && <Link href="/work/zaatar-w-simsim-brand-identity">دراسة حالة زعتر وسمسم</Link>}
                 </div>
               </div>
 
@@ -370,7 +339,7 @@ export default function ServicePage({ params }: Props) {
                     ✓
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-emerald-400 tracking-wider">SUITABLE</span>
+                    <span className="text-xs font-bold text-emerald-800 dark:text-emerald-300 tracking-wider">SUITABLE</span>
                     <h3 className="text-2xl font-extrabold text-foreground">مناسبة لك لو...</h3>
                   </div>
                 </div>
@@ -392,7 +361,7 @@ export default function ServicePage({ params }: Props) {
                     ✕
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-rose-400 tracking-wider">UNSUITABLE</span>
+                    <span className="text-xs font-bold text-rose-800 dark:text-rose-300 tracking-wider">UNSUITABLE</span>
                     <h3 className="text-2xl font-extrabold text-foreground">مش مناسبة لك لو...</h3>
                   </div>
                 </div>

@@ -167,7 +167,8 @@ export default function SafeAreaPreviewer() {
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <style>{`
+      {/* Static CSS only. Raw style text must match across SSR and hydration. */}
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
         .sa-root {
             --blue: #2563EB; --blue-light: #60A5FA; --blue-dim: rgba(37,99,235,0.06);
@@ -266,7 +267,7 @@ export default function SafeAreaPreviewer() {
 
         .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(80px); padding:12px 24px; border-radius:12px; background:#0F172A; color:#fff; font-size:13px; font-weight:500; z-index:999; opacity:0; transition:all .4s cubic-bezier(.4,0,.2,1); pointer-events:none; box-shadow:0 8px 30px rgba(0,0,0,0.2); }
         .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
-      `}</style>
+      ` }} />
 
       <div className="sa-root">
         
@@ -278,23 +279,11 @@ export default function SafeAreaPreviewer() {
         {/* Toast */}
         <Toast show={showToast} />
 
-        {/* Navbar */}
-        <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-10 py-4" style={{ background: "rgba(250,251,255,0.8)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", borderBottom: "1px solid var(--border)" }}>
-          <a href="/tools" className="flex items-center gap-3" style={{ textDecoration: "none" }}>
-            <div className="tag-logo"><span></span><span></span><span></span><span></span></div>
-            <span className="font-dm font-bold text-base tracking-tight" style={{ color: "var(--blue)" }}>TAG STUDIO</span>
-          </a>
-          <div className="flex items-center gap-3">
-            <a href="/tools" className="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium" style={{ color: "var(--txt2)", border: "1px solid var(--border)", textDecoration: "none" }}>
-              الأدوات
-            </a>
-            <a href="/" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg" style={{ background: "var(--blue)", color: "#fff", boxShadow: "0 2px 12px rgba(37,99,235,0.25)", textDecoration: "none" }}>
-              الرئيسية
-            </a>
-          </div>
-        </nav>
+        <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6">
+          <a href="/tools" className="font-bold text-blue-800 underline">كل الأدوات</a>
+        </div>
 
-        <main className="relative z-10">
+        <div className="relative z-10">
 
           {/* Hero */}
           <header className="pt-32 pb-16 md:pt-40 md:pb-24 px-6 text-center max-w-4xl mx-auto">
@@ -561,7 +550,7 @@ export default function SafeAreaPreviewer() {
               </div>
             </div>
           </section>
-        </main>
+        </div>
       </div>
     </>
   )

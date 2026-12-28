@@ -87,7 +87,7 @@ export function useInView(_ref?: any, _opts?: any) {
 
 export function useAnimation() {
   return {
-    start: async () => {},
+    start: async (_definition?: unknown) => {},
     stop: () => {},
     set: () => {},
   }

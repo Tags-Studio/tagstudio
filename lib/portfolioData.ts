@@ -130,8 +130,8 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 28,
-    title: "الأكاديمية المالية",
-    description: "تصميم صفحة مجلة أو مطبوعة كبيرة الحجم، ربما للأزياء أو نمط الحياة.",
+    title: "الأكاديمية المالية — صفحات داخلية",
+    description: "تنسيق النصوص والعناوين والرسوم في صفحات متقابلة.",
     imageUrl: "/images/print-design-5.avif",
     category: "تصاميم المطبوعات",
   },
@@ -158,29 +158,29 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 32,
-    title: "انجلش زون",
-    description: "تصميم عبوة منتج، قد يكون لمنتج غذائي أو استهلاكي، مع هوية بصرية مميزة.",
+    title: "إنجلش زون — لوحة تعريفية",
+    description: "تنسيق عنوان الدورة والصورة وبيانات التواصل في مساحة رأسية.",
     imageUrl: "/images/print-design-9.avif",
     category: "تصاميم المطبوعات",
   },
   {
     id: 33,
-    title: "انجلش زون",
-    description: "تصميم غلاف مجلة أو كتاب، يظهر فيه نص عربي بارز وتصميم فني.",
+    title: "إنجلش زون — إعلان دورات اللغة",
+    description: "توزيع عنوان الدورة وتفاصيل التسجيل ضمن إعلان مطبوع.",
     imageUrl: "/images/print-design-10.avif",
     category: "تصاميم المطبوعات",
   },
   {
     id: 34,
-    title: "كتيب لجمعية الفيصلية",
-    description: "تصميم بطاقة عمل أو دعوة، مع تركيز على التفاصيل الدقيقة والخطوط الأنيقة.",
+    title: "كتيب جمعية الفيصلية",
+    description: "نموذج لتوزيع الصور والعناوين والنصوص على صفحتين متقابلتين.",
     imageUrl: "/images/print-design-11.avif",
     category: "تصاميم المطبوعات",
   },
   {
     id: 35,
-    title: "روابي الخليج",
-    description: "تصميم عبوة منتج فاخرة، ربما لمستحضرات تجميل أو منتجات فاخرة، مع شعار مميز.",
+    title: "روابي الخليج — غلاف مطبوع",
+    description: "توظيف الصورة والعنوان العربي على غلاف مطبوع.",
     imageUrl: "/images/print-design-12.avif",
     category: "تصاميم المطبوعات",
   },
@@ -193,8 +193,8 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 37,
-    title: "بريزينتيشن للأكاديمية المالية",
-    description: "تصميم ملصق أو إعلان، يتميز برسومات توضيحية أو أيقونات.",
+    title: "الأكاديمية المالية — عرض تقديمي",
+    description: "تنظيم العناوين والنقاط الرئيسية ضمن شرائح العرض.",
     imageUrl: "/images/print-design-14.avif",
     category: "تصاميم المطبوعات",
   },
@@ -312,8 +312,8 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 54,
-    title: "انجلش زون",
-    description: "تصميم منشور إخباري لعلامة المساء.",
+    title: "إنجلش زون — إعلان دورة",
+    description: "إعلان رقمي يجمع تفاصيل العرض ووسيلة التواصل.",
     imageUrl: "/images/social-media-almasaa-1.avif",
     category: "تصميمات السوشيال ميديا",
   },
@@ -340,22 +340,22 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 58,
-    title: "انجلش زون",
-    description: "تصميم إعلان لمناسبة دينية لعلامة النور.",
+    title: "إنجلش زون — دورة قدرات",
+    description: "إبراز اسم الدورة والتكلفة ووسائل التسجيل.",
     imageUrl: "/images/social-media-alnour-2.avif",
     category: "تصميمات السوشيال ميديا",
   },
   {
     id: 59,
-    title: "انجلش زون",
-    description: "تصميم منشور صباحي لعلامة الفجر.",
+    title: "إنجلش زون — عرض دورات القدرات",
+    description: "مقارنة خيارات الدورة وأسعارها في منشور واحد.",
     imageUrl: "/images/social-media-alfajr-1.avif",
     category: "تصميمات السوشيال ميديا",
   },
   {
     id: 60,
-    title: "انجلش زون",
-    description: "تصميم إعلان لمنتج جديد لعلامة الفجر.",
+    title: "إنجلش زون — إعلان تعليمي",
+    description: "عرض معلومات التسجيل والسعر على تصميم مخصص للمنصات الاجتماعية.",
     imageUrl: "/images/social-media-alfajr-2.avif",
     category: "تصميمات السوشيال ميديا",
   },
@@ -374,8 +374,29 @@ export function getProjectsByCategory(categoryName: string): ProjectItem[] {
   return projects.filter((item) => item.category === categoryName)
 }
 
+// Select reviewed items only. A missing match must never expose the entire catalogue.
+const examples: Record<string, number[]> = {
+  "restaurant-branding": [19, 21],
+  "branding-agency-saudi": [20, 22, 21],
+  "dates-packaging-design": [44, 43, 42, 27, 25],
+  "product-catalog-design": [28, 34, 38],
+  "annual-reports-design": [34, 28, 37],
+  "language-centers-branding": [32, 33, 54],
+  "qudrat-tahsili-branding": [58, 59, 60],
+  "quran-centers-branding": [61],
+}
+
+export const relatedFormats: Record<string, string> = {
+  "annual-reports-design": "نماذج مرتبطة بالتقارير من الكتيبات والعروض",
+  "product-catalog-design": "أمثلة على تنسيق الصفحات والمطبوعات",
+  "language-centers-branding": "نماذج إعلانات لمركز لغات",
+  "qudrat-tahsili-branding": "نماذج إعلانات دورات القدرات",
+  "quran-centers-branding": "تطبيق الهوية على واجهة مدرسة تحفيظ",
+}
+
 export function getProjectsByServiceSlug(slug: string): ProjectItem[] {
-  const cat = serviceSlugToCategory[slug]
-  if (!cat) return projects
-  return projects.filter((item) => item.category === cat)
+  const ids = examples[slug]
+  if (ids) return ids.flatMap(id => projects.filter(project => project.id === id))
+  const category = serviceSlugToCategory[slug]
+  return category ? projects.filter(item => item.category === category) : []
 }

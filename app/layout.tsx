@@ -1,6 +1,7 @@
 import "./globals.css"
-import { Cairo, Amiri, Inter, Outfit } from "next/font/google"
+import { Cairo, Amiri } from "next/font/google"
 import { ThemeProvider } from "@/components/theme-provider"
+import LeadEvents from "./components/LeadEvents"
 import Header from "./components/Header"
 import Footer from "./components/Footer"
 import FloatingContactButtons from "./components/FloatingContactButtons"
@@ -44,13 +45,6 @@ export const metadata: Metadata = {
     "موشن جرافيك",
     "تصميم سوشيال ميديا",
   ],
-  alternates: {
-    canonical: "https://www.wearetagstudio.com",
-    languages: {
-      "ar": "https://www.wearetagstudio.com",
-      "en": "https://www.wearetagstudio.com",
-    },
-  },
   openGraph: {
     title: "تاج ستوديو | تصميم هوية بصرية وشعارات احترافية | Tag Studio",
     description:
@@ -93,35 +87,35 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" className={`${cairo.variable} ${amiri.variable} ${cairo.className}`}>
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="alternate" type="text/plain" href="https://www.wearetagstudio.com/llms.txt" title="LLMs.txt" />
         <link rel="alternate" type="text/plain" href="https://www.wearetagstudio.com/llms-full.txt" title="LLMs-full.txt" />
       </head>
-      <body className="bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
+      <body className="pb-24 md:pb-0 bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
         <LanguageProvider>
           <LocalBusinessSchema />
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+            <LeadEvents />
             <Header />
-            <main className="min-h-screen">{children}</main>
+            <main lang="ar" dir="rtl" className="min-h-screen">{children}</main>
             <Footer />
             <FloatingContactButtons />
           </ThemeProvider>
         </LanguageProvider>
         <SpeedInsights />
 
-        {/* Google Analytics Script */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-7EET2GCC8N"
-          strategy="lazyOnload"
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-7EET2GCC8N');
-          `}
-        </Script>
+        {process.env.VERCEL_ENV !== "preview" && (
+          <>
+            <Script id="google-analytics" strategy="afterInteractive">
+              {`
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+                gtag('config', 'G-7EET2GCC8N');
+              `}
+            </Script>
+            <Script src="https://www.googletagmanager.com/gtag/js?id=G-7EET2GCC8N" strategy="lazyOnload" />
+          </>
+        )}
       </body>
     </html>
   )

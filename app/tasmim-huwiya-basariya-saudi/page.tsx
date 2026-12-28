@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 export const metadata: Metadata = {
-  title: "تصميم هوية بصرية في السعودية (الرياض وجدة) | تاج ستوديو",
+  title: "تصميم هوية بصرية في السعودية (الرياض وجدة)",
   description: "خدمة تصميم هوية بصرية وشعارات متكاملة للشركات والمطاعم والمراكز الطبية في السعودية. من الشعار حتى ملفات الطباعة والـ Brand Guidelines مع باقات شفافة.",
   alternates: {
     canonical: "https://www.wearetagstudio.com/tasmim-huwiya-basariya-saudi",
@@ -33,7 +33,7 @@ export default function SaudiDesignPage() {
         </nav>
 
         <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary/10 text-primary mb-6 border border-primary/20">
-          🇸🇦 استوديو تصميم معتمد للشركات والمشاريع في السعودية
+          🇸🇦 تصميم هوية بصرية للشركات والمشاريع في السعودية
         </span>
 
         <h1 className="text-4xl font-black tracking-tight text-foreground sm:text-6xl max-w-4xl mx-auto leading-tight">

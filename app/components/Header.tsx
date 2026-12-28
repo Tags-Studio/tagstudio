@@ -1,14 +1,16 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import { useTheme } from "next-themes"
-import { MoonIcon, SunIcon, LanguageIcon } from "@heroicons/react/24/outline"
+import { MoonIcon, SunIcon, LanguageIcon, Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline"
 import Image from "next/image"
 import { useLanguage } from "@/context/LanguageContext"
 
 export default function Header() {
   const [mounted, setMounted] = useState(false)
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
   const { theme, setTheme } = useTheme()
   const { language, setLanguage, t } = useLanguage()
 
@@ -16,32 +18,53 @@ export default function Header() {
 
   const logoSrc = theme === "dark" ? "/images/logo-dark.png" : "/images/logo.png"
 
+  const mobileLinks = [
+    ["/", t.nav.home],
+    ["/services", t.nav.services],
+    ["/#portfolio-grid", t.nav.work],
+    ["/work", language === "en" ? "Case studies" : "دراسات الحالة"],
+    ["/about", t.nav.about],
+    ["/tools", t.nav.tools],
+    ["/blog", t.nav.blog],
+    ["/#contact-form", t.nav.contact],
+  ]
+
   const toggleLanguage = () => {
     setLanguage(language === "ar" ? "en" : "ar")
   }
 
   return (
     <header
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false)
+          menuButton.current?.focus()
+        }
+      }}
+      onBlur={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onClick={event => {
+        if (event.target instanceof Element && event.target.closest("a")) setOpen(false)
+      }}
       className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40 animate-slide-down"
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 sm:px-6 lg:px-8">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex flex-1 items-center">
           <Link href="/" className="-m-1.5 p-1.5">
             <span className="sr-only">تاج استوديو - Tag Studio</span>
-            {mounted && (
               <Image
                 className="h-8 w-auto"
-                src={logoSrc || "/placeholder.svg"}
+                src={mounted ? logoSrc : "/images/logo.png"}
                 alt="شعار تاج ستوديو"
-                width={100}
+                width={32}
                 height={32}
                 priority
               />
-            )}
           </Link>
         </div>
 
-        <div className="flex gap-x-4 sm:gap-x-6 md:gap-x-8 lg:gap-x-10 flex-wrap justify-center items-center">
+        <div className="hidden xl:flex gap-x-8 justify-center items-center">
           <Link
             href="/"
             className="text-sm font-semibold leading-6 text-foreground hover:text-primary transition-colors whitespace-nowrap"
@@ -59,7 +82,7 @@ export default function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </Link>
-            <div className="absolute right-0 mt-2 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 pt-2">
+            <div className="absolute start-0 w-56 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 transition-all duration-300 z-50 pt-2">
               <div className="bg-background rounded-xl shadow-lg border border-primary/10 overflow-hidden flex flex-col">
                 <Link href="/services/visual-identity" className="px-4 py-3 text-sm hover:bg-primary/5 transition-colors border-b border-primary/5">
                   {language === "en" ? "Visual Identity Design" : "تصميم هوية بصرية"}
@@ -98,7 +121,7 @@ export default function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </Link>
-            <div className="absolute right-0 mt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50 pt-2">
+            <div className="absolute start-0 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 transition-all duration-300 z-50 pt-2">
               <div className="bg-background rounded-xl shadow-lg border border-primary/10 overflow-hidden flex flex-col">
                 <Link
                   href="/work/zaatar-w-simsim-brand-identity"
@@ -184,7 +207,7 @@ export default function Header() {
           {/* Language Switcher Toggle Button */}
           <button
             onClick={toggleLanguage}
-            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-all border border-primary/20"
+            className="flex items-center gap-1.5 rounded-full min-h-11 px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-all border border-primary/20"
             title={language === "ar" ? "Switch to English" : "التحويل للغة العربية"}
           >
             <LanguageIcon className="h-4 w-4" />
@@ -194,12 +217,30 @@ export default function Header() {
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-full p-2 bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
+              className="rounded-full p-3 min-h-11 min-w-11 bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
               title={theme === "dark" ? "Light Mode" : "Dark Mode"}
             >
               {theme === "dark" ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
             </button>
           )}
+          <button
+            ref={menuButton}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-secondary xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-navigation"
+            aria-label={language === "en" ? "Menu" : "القائمة"}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? <XMarkIcon className="h-6 w-6" /> : <Bars3Icon className="h-6 w-6" />}
+          </button>
+        </div>
+        <div id="mobile-navigation" hidden={!open}
+          className="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto border-b bg-background px-6 py-3 shadow-lg xl:hidden">
+          {mobileLinks.map(([href, label]) => (
+            <Link key={href} href={href} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">
+              {label}
+            </Link>
+          ))}
         </div>
       </nav>
     </header>
