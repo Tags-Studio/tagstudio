@@ -57,7 +57,7 @@ const testimonials = [
 ]
 
 export default function Testimonials() {
-  const [currentIndex, setCurrentIndex] = useState(0)
+  const [activeItem, setActiveItem] = useState(0)
   const [itemsPerPage, setItemsPerPage] = useState(1) // الافتراضي للهاتف
   const [direction, setDirection] = useState(0) // 0: لا يوجد اتجاه، 1: التالي، -1: السابق
 
@@ -73,15 +73,17 @@ export default function Testimonials() {
 
   // حساب إجمالي عدد الصفحات بناءً على عدد العناصر لكل صفحة
   const totalPages = Math.ceil(testimonials.length / itemsPerPage)
+  // Keep the same testimonial in view when the number of cards changes.
+  const currentIndex = Math.floor(activeItem / itemsPerPage)
 
   const handleNext = () => {
     setDirection(1)
-    setCurrentIndex((prev) => (prev + 1) % totalPages)
+    setActiveItem((prev) => ((Math.floor(prev / itemsPerPage) + 1) % totalPages) * itemsPerPage)
   }
 
   const handlePrev = () => {
     setDirection(-1)
-    setCurrentIndex((prev) => (prev - 1 + totalPages) % totalPages)
+    setActiveItem((prev) => ((Math.floor(prev / itemsPerPage) - 1 + totalPages) % totalPages) * itemsPerPage)
   }
 
   // متغيرات حركة Framer Motion
@@ -193,19 +195,26 @@ export default function Testimonials() {
         </div>
 
         {/* المؤشرات الدائرية (تظهر دائمًا) */}
-        <div className="flex justify-center mt-8 gap-2">
+        <div className="flex flex-wrap justify-center mt-6 gap-0">
           {Array.from({ length: totalPages }).map((_, index) => (
             <button
               key={index}
               onClick={() => {
                 setDirection(index > currentIndex ? 1 : -1)
-                setCurrentIndex(index)
+                setActiveItem(index * itemsPerPage)
               }}
-              className={`w-3 h-3 rounded-full ${
-                currentIndex === index ? "bg-primary" : "bg-gray-600 hover:bg-gray-500"
-              }`}
+              type="button"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               aria-label={`الانتقال إلى الشهادة ${index * itemsPerPage + 1}`}
-            />
+              aria-current={currentIndex === index ? "true" : undefined}
+            >
+              <span
+                aria-hidden="true"
+                className={`w-3 h-3 rounded-full ${
+                  currentIndex === index ? "bg-primary" : "bg-gray-600 hover:bg-gray-500"
+                }`}
+              />
+            </button>
           ))}
         </div>
       </div>
