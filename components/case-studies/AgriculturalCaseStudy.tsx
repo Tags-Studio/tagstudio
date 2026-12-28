@@ -498,43 +498,6 @@ export default function AgriculturalCaseStudy() {
         </FadeIn>
       </section>
 
-      {/* ── CLIENT WORDS ── */}
-      <section className="mx-auto max-w-[1500px] px-4 py-24 sm:px-6 lg:px-8">
-        <div className="mb-10 text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.25em] text-[#84CC16]">
-            Client Words
-          </p>
-          <h2 className="mt-4 text-4xl font-black sm:text-5xl text-[#0F172A]">
-            قالها العميل
-          </h2>
-        </div>
-
-        <FadeIn direction="up">
-          <figure className="relative overflow-hidden rounded-[3rem] bg-white border border-slate-100 p-10 sm:p-16 lg:p-20 shadow-xl shadow-[#84CC16]/5 max-w-4xl mx-auto">
-            <span 
-              className="absolute -left-4 -top-8 select-none font-serif text-[12rem] font-black leading-none text-[#84CC16]/10"
-              aria-hidden="true"
-            >
-              "
-            </span>
-            
-            <blockquote className="relative text-2xl font-bold leading-relaxed text-[#1E293B] sm:text-3xl lg:leading-snug text-center">
-              الهوية الجديدة أعطت الجمعية طابعاً مؤسسياً يعكس مكانتنا ودورنا الحقيقي في التنمية المستدامة واستخدام التقنية. أصبح حضورنا في المخاطبات الرسمية أقوى بكثير وأكثر انسجاماً مع رؤية المملكة.
-            </blockquote>
-            
-            <div className="relative mt-12 flex flex-col items-center gap-4 pt-8 border-t border-slate-100">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#84CC16] text-2xl font-black text-white shadow-lg shadow-[#84CC16]/30">
-                إ
-              </div>
-              <div className="text-center">
-                <p className="text-xl font-bold text-[#0F172A]">إدارة جمعية التنمية الزراعية</p>
-                <p className="mt-1 text-sm text-[#64748B] font-medium uppercase tracking-wider">عميل تاج ستوديو — الأحساء</p>
-              </div>
-            </div>
-          </figure>
-        </FadeIn>
-      </section>
-
       {/* ── MORE WORK ── */}
       <section className="bg-[#f4f6f8] pt-12 pb-24 border-t border-slate-200">
         <div className="mx-auto max-w-[1500px] px-4 sm:px-6 lg:px-8">
@@ -543,13 +506,13 @@ export default function AgriculturalCaseStudy() {
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
               <div>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#84CC16]/10 text-[#84CC16] mb-3">
-                  🏢 الخدمات المنفذة في هذا المشروع
+                  خدمات مرتبطة بهذا المجال
                 </span>
                 <h3 className="text-2xl font-black text-[#0F172A] mb-2">
                   هل تدير جمعية خيرية، زراعية، أو مؤسسة في السعودية؟
                 </h3>
                 <p className="text-sm text-slate-600 max-w-2xl leading-relaxed">
-                  نقدم باقات متكاملة تشمل تصميم الهوية المؤسسية، صياغة وتصميم التقارير السنوية الفاخرة للجهات المانحة، وتصميم المطبوعات الرسمية بما يتوافق مع معايير المركز الوطني للقطاع غير الربحي (نماء).
+                  يقدم هذا المشروع مثالًا على الهوية المؤسسية وتطبيقاتها، ومنها قوالب عرض الإنجازات. إذا كنت تعد التقرير السنوي لجمعيتك، نستطيع تصميمه اعتمادًا على النصوص والأرقام المعتمدة من الجهة، وتجهيز نسخ رقمية ومطبوعة وفق النطاق المتفق عليه.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
