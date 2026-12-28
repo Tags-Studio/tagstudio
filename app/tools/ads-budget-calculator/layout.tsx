@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "حاسبة ميزانية الإعلانات الممولة وتقدير الحملات | تاج ستوديو",
+  title: "حاسبة ميزانية الإعلانات الممولة وتقدير الحملات",
   description: "احسب ميزانية إعلاناتك على فيسبوك وتيك توك وجوجل بدقة. أداة مجانية لتقدير تكلفة النقرة والعائد على الإنفاق الإعلاني ROAS وتوزيع الميزانية التسويقية.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/ads-budget-calculator" },
   openGraph: {

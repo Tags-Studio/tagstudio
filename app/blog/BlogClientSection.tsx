@@ -8,7 +8,7 @@ import type { BlogPost } from "@/lib/blogData"
 import { Search, SlidersHorizontal, RefreshCw } from "lucide-react"
 
 interface BlogClientSectionProps {
-  posts: BlogPost[]
+  posts: Omit<BlogPost, "content">[]
 }
 
 export default function BlogClientSection({ posts }: BlogClientSectionProps) {

@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { whatsappUrl } from "@/lib/inquiries"
+import { cleanHeadingText, headingLevel, isSkippedTitleRepeat } from "@/lib/article-headings"
 import { BlogPost } from "@/lib/blogData"
 
 // ✅ دالة ذكية لاستبدال التاجات (مثل [صح] أو [تحذير] أو [نجمة]) بأيقونات SVG تفاعلية فورية دون الحاجة لرفع صور
@@ -80,7 +82,34 @@ const replaceIcons = (text: string): React.ReactNode => {
 }
 
 // ✅ دالة جديدة لمعالجة المارك داون البسيط (النصوص العريضة والأكواد المضمنة) مع استدعاء الأيقونات
-const parseMarkdownInline = (text: string): React.ReactNode => {
+const articleServices = new Set([
+  "medical-clinics-branding", "visual-identity", "print-design", "company-profile-design",
+  "packaging-design", "motion-graphics", "social-media-design", "restaurant-branding",
+  "annual-reports-design", "dates-packaging-design", "product-catalog-design",
+  "language-centers-branding", "qudrat-tahsili-branding", "quran-centers-branding", "branding-agency-saudi",
+])
+
+// Only render reviewed destinations. Never turn arbitrary article text into executable HTML.
+function parseMarkdownInline(text: string): React.ReactNode {
+  if (!text) return ""
+  const parts = text.split(/(\[[^\]\n]+\]\([^()\s]+\))/g)
+  return parts.map((part, index) => {
+    const link = part.match(/^\[([^\]\n]+)\]\(([^()\s]+)\)$/)
+    if (!link) return <span key={index}>{formatText(part)}</span>
+    const [, label, url] = link
+    const service = url.match(/^\/services\/([a-z-]+)$/)?.[1]
+    const style = "font-bold text-primary underline underline-offset-4"
+    if (service && articleServices.has(service)) {
+      return <Link key={index} className={style} href={url}>{formatText(label)}</Link>
+    }
+    if (url === whatsappUrl || url.startsWith(whatsappUrl + "?text=")) {
+      return <a key={index} href={url} className={style} target="_blank" rel="noopener noreferrer">{formatText(label)}</a>
+    }
+    return <span key={index}>{formatText(label)}</span>
+  })
+}
+
+const formatText = (text: string): React.ReactNode => {
   if (!text) return ""
   
   // 1. تقسيم النص بناءً على النجوم الثنائية ** لتحديد الكلمات العريضة
@@ -95,7 +124,7 @@ const parseMarkdownInline = (text: string): React.ReactNode => {
       const isCode = codeIndex % 2 === 1
       if (isCode) {
         return (
-          <code key={`code-${codeIndex}`} className="px-1.5 py-0.5 mx-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-rose-600 dark:text-rose-400 font-mono text-[14px] font-semibold break-all">
+          <code key={`code-${codeIndex}`} className="px-1.5 py-0.5 mx-0.5 rounded bg-neutral-100 dark:bg-neutral-800 text-rose-800 dark:text-rose-300 font-mono text-[14px] font-semibold break-all">
             {codePart}
           </code>
         )
@@ -153,27 +182,11 @@ export default function ArticleClient({ post }: Props) {
       const trimmed = line.trim()
       if (!trimmed) return
 
-      // Heading detection matching the formatter logic (excluding numbered lists which are processed as cards)
-      const isHeading = 
-        (trimmed.length < 90 && (
-          trimmed.endsWith(":") || 
-          trimmed.startsWith("السر") || 
-          trimmed.startsWith("الخطوة") || 
-          trimmed.startsWith("لماذا") || 
-          trimmed.startsWith("ما هي") || 
-          trimmed.startsWith("أخطاء") ||
-          trimmed.startsWith("أولاً") ||
-          trimmed.startsWith("ثانياً") ||
-          trimmed.startsWith("ثالثاً") ||
-          trimmed.startsWith("رابعاً") ||
-          trimmed.startsWith("خامساً")
-        )) && !/^[١٢٣٤٥٦٧٨٩\d]+\./.test(trimmed)
-
-      if (isHeading) {
-        const text = trimmed.replace(/:$/, "")
+      // Same rule as the renderer: only section headings (h2) go in the table of contents
+      if (headingLevel(trimmed, post.title) === 2) {
         extractedHeadings.push({
           id: `heading-${index}`,
-          text,
+          text: cleanHeadingText(trimmed),
         })
       }
     })
@@ -279,9 +292,10 @@ export default function ArticleClient({ post }: Props) {
         renderedElements.push(
           <ul key={`list-${key}`} className="space-y-4 my-6 pr-6 list-none">
             {currentListItems.map((item, i) => {
-              const hasBoldPart = item.includes(":")
+              const hasBoldPart = item.includes(":") && !item.includes("](")
               if (hasBoldPart) {
-                const [boldText, normalText] = item.split(":")
+                const boldText = item.slice(0, item.indexOf(":"))
+                const normalText = item.slice(boldText.length + 1)
                 return (
                   <li key={i} className="flex items-start gap-3 text-[17px] md:text-[18px] text-neutral-700 dark:text-neutral-300 leading-loose">
                     <span className={`mt-2.5 text-xs flex-shrink-0 ${theme.text.split(" ")[0]}`}>●</span>
@@ -313,22 +327,12 @@ export default function ArticleClient({ post }: Props) {
       }
 
       // 1. Heading Formatting (Cycles through Logo colors)
-      const isMarkdownHeading = line.startsWith("#")
-      const isHeading = 
-        isMarkdownHeading ||
-        ((line.length < 90 && (
-          line.endsWith(":") || 
-          line.startsWith("السر") || 
-          line.startsWith("الخطوة") || 
-          line.startsWith("لماذا") || 
-          line.startsWith("ما هي") || 
-          line.startsWith("أخطاء") ||
-          line.startsWith("أولاً") ||
-          line.startsWith("ثانياً") ||
-          line.startsWith("ثالثاً") ||
-          line.startsWith("رابعاً") ||
-          line.startsWith("خامساً")
-        )) && !/^[١٢٣٤٥٦٧٨٩\d]+\./.test(line))
+      if (isSkippedTitleRepeat(line, post.title)) {
+        flushList(i)
+        continue
+      }
+      const level = headingLevel(line, post.title)
+      const isHeading = level > 0
 
       if (isHeading) {
         flushList(i)
@@ -336,13 +340,23 @@ export default function ArticleClient({ post }: Props) {
         // Alternate headings through logo colors
         const headingColorClass = logoColors[renderedElements.length % logoColors.length].border
         renderedElements.push(
-          <h2 
-            key={`h2-${i}`} 
-            id={`heading-${i}`}
-            className={`text-[24px] md:text-[30px] font-black text-neutral-900 dark:text-neutral-100 mt-12 mb-6 pt-4 border-r-[5px] ${headingColorClass} pr-4 scroll-mt-28 leading-snug font-outfit`}
-          >
-            {cleanText}
-          </h2>
+          level === 2 ? (
+            <h2
+              key={`h2-${i}`}
+              id={`heading-${i}`}
+              className={`text-[24px] md:text-[30px] font-black text-neutral-900 dark:text-neutral-100 mt-12 mb-6 pt-4 border-r-[5px] ${headingColorClass} pr-4 scroll-mt-28 leading-snug font-outfit`}
+            >
+              {parseMarkdownInline(cleanText)}
+            </h2>
+          ) : (
+            <h3
+              key={`h3-${i}`}
+              id={`heading-${i}`}
+              className="text-[20px] md:text-[24px] font-extrabold text-neutral-900 dark:text-neutral-100 mt-10 mb-4 scroll-mt-28 leading-snug font-outfit"
+            >
+              {parseMarkdownInline(cleanText)}
+            </h3>
+          )
         )
         continue
       }
@@ -396,7 +410,7 @@ export default function ArticleClient({ post }: Props) {
               </div>
               <div className="flex-1">
                 <p className="text-xl md:text-[22px] font-extrabold text-neutral-900 dark:text-neutral-100 mb-3 leading-snug">
-                  {optionTitle}
+                  {parseMarkdownInline(optionTitle)}
                 </p>
                 {description && (
                   <p className="text-[16px] md:text-[17px] text-neutral-600 dark:text-neutral-400 leading-relaxed text-justify">
@@ -561,7 +575,7 @@ export default function ArticleClient({ post }: Props) {
                   <thead>
                     <tr>
                       {/* Feature col header */}
-                      <th className="py-5 px-6 text-sm font-black text-neutral-500 dark:text-neutral-400 bg-neutral-50 dark:bg-neutral-900/60 border-b border-neutral-200 dark:border-neutral-800 w-[28%]">
+                      <th className="py-5 px-6 text-sm font-black text-neutral-600 dark:text-neutral-300 bg-neutral-50 dark:bg-neutral-900/60 border-b border-neutral-200 dark:border-neutral-800 w-[28%]">
                         {headers[0].replace(/\*\*/g, "")}
                       </th>
                       {packageNames.map((pkg, pIdx) => {
@@ -654,7 +668,7 @@ export default function ArticleClient({ post }: Props) {
           })
 
           renderedElements.push(
-            <div key={`table-${i}`} className="my-8 overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-sm">
+            <div key={`table-${i}`} tabIndex={0} role="region" aria-label="جدول المقارنة" className="my-8 overflow-x-auto rounded-2xl border border-neutral-200 dark:border-neutral-800 shadow-sm">
               <table className="min-w-full divide-y divide-neutral-200 dark:divide-neutral-800 text-right">
                 <thead className="bg-neutral-50 dark:bg-neutral-900/50">
                   <tr>
@@ -723,7 +737,7 @@ export default function ArticleClient({ post }: Props) {
   }
 
   return (
-    <div className={`min-h-screen bg-background text-foreground pb-24 relative ${selectionClass} font-sans`}>
+    <div className={`min-h-screen bg-background text-foreground pb-24 relative overflow-x-clip ${selectionClass} font-sans`}>
       {/* 🔴 Multi-Color Scroll Progress Indicator (Full Logo Spectrum) */}
       <div className="fixed top-0 left-0 right-0 z-50 h-[4px] bg-muted/20">
         <div 
@@ -759,7 +773,7 @@ export default function ArticleClient({ post }: Props) {
           </p>
 
           {/* Author/Date Row (Styled by category theme) */}
-          <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-500/80 mt-8 border-y border-border/50 py-4">
+          <div className="flex flex-wrap items-center gap-6 text-sm text-neutral-600 dark:text-neutral-300 mt-8 border-y border-border/50 py-4">
             <div className="flex items-center gap-2">
               <span className={`w-8 h-8 rounded-full ${theme.bgLight} border ${theme.borderLight} flex items-center justify-center font-bold ${theme.text.split(" ")[0]}`}>ت</span>
               <span className="font-semibold text-neutral-900 dark:text-neutral-100">{post.author}</span>
@@ -794,7 +808,7 @@ export default function ArticleClient({ post }: Props) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* 🛠️ RIGHT COLUMN: Sticky Table of Contents & CTA (Looka Layout) */}
-          <aside className="lg:col-span-4 lg:sticky lg:top-28 order-last lg:order-first space-y-8">
+          <aside className="min-w-0 lg:col-span-4 order-last lg:order-first space-y-8">
             
             {/* Table of Contents Box (Active link highlights in respective heading's brand color) */}
             {headings.length > 0 && (
@@ -830,7 +844,7 @@ export default function ArticleClient({ post }: Props) {
               {/* Premium top accent line with logo color spectrum */}
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-blue-500 via-cyan-500 via-amber-500 to-rose-500" />
               <div className="absolute top-0 right-0 w-20 h-20 bg-blue-500/5 rounded-full blur-xl pointer-events-none" />
-              <p className="text-xl font-black text-neutral-900 dark:text-neutral-100 mb-3 leading-snug">هل تريد تصميم شعار وهوية بصرية تُميّزك حقاً؟</p>
+              <p className="text-xl font-black text-neutral-900 dark:text-neutral-100 mb-3 leading-snug">هل تحتاج إلى خدمة تصميم تُميّزك حقاً؟</p>
               <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
                 فريق تاج ستوديو يساعدك في تحويل فكرة مشروعك إلى علامة تجارية قوية وجذابة تجذب عملائك المثاليين.
               </p>
@@ -868,8 +882,42 @@ export default function ArticleClient({ post }: Props) {
           </aside>
 
           {/* 📝 LEFT COLUMN: Main Post Text */}
-          <div ref={contentRef} className="lg:col-span-8 flex flex-col">
+          <div ref={contentRef} className="min-w-0 [overflow-wrap:anywhere] lg:col-span-8 flex flex-col">
+            {post.slug === "tasmim-taqreer-sanawi-jamia-khairiya" && (
+              <aside className="mb-8 rounded-2xl border border-border bg-card p-6 leading-8">
+                <p className="font-bold text-foreground">هل تستعد جمعيتك لإعداد تقريرها السنوي؟</p>
+                <p className="mb-4 text-muted-foreground">بعد اعتماد النصوص والأرقام، اطّلع على ما يشمله التصميم وملفات الطباعة والتوزيع الرقمي.</p>
+                <Link href="/services/annual-reports-design" className="font-bold text-primary underline underline-offset-4">خدمة تصميم التقارير السنوية للجمعيات والمؤسسات</Link>
+              </aside>
+            )}
+            {post.slug === "tasmim-olab-tamoor-taghleef-saudi" && (
+              <aside className="mb-8 rounded-2xl border border-border bg-card p-6 leading-8">
+                <p className="font-bold text-foreground">هل تبحث عن تصميم عبوات تمور لمصنعك؟</p>
+                <p className="mb-4 text-muted-foreground">حدّد الأصناف والأوزان ومقاسات العلب، واطّلع على أمثلة تصميم العبوات قبل طلب العرض.</p>
+                <Link href="/services/dates-packaging-design" className="font-bold text-primary underline underline-offset-4">خدمة تصميم علب ومطبوعات التمور</Link>
+              </aside>
+            )}
             {renderFormattedContent(post.content)}
+            <aside className="mt-10 rounded-2xl border bg-card p-6">
+              <h2 className="text-2xl font-bold">هل تُعدّ موجزًا لمشروعك؟</h2>
+              <p className="my-4">
+                {post.slug === "tasmim-taqreer-sanawi-jamia-khairiya"
+                  ? "أرسل عدد الصفحات المتوقع ولغة التقرير وموعد التسليم."
+                  : post.slug === "tasmim-olab-tamoor-taghleef-saudi"
+                    ? "أرسل الأصناف والأوزان ومقاسات العبوات أو قالب القص."
+                    : "اذكر السوق والمخرجات المطلوبة وتاريخ الإطلاق حتى نحدّد نطاق التصميم معك."}
+              </p>
+              <div className="flex flex-wrap gap-5 font-bold text-primary underline">
+                <Link href="/#contact-form">اطلب عرض سعر</Link>
+                {post.slug === "tasmim-taqreer-sanawi-jamia-khairiya" && <Link href="/services/annual-reports-design">مخرجات خدمة التقارير السنوية</Link>}
+                {post.slug === "tasmim-olab-tamoor-taghleef-saudi" && <Link href="/lp/dates-packaging">نماذج تغليف الأمين</Link>}
+                {post.slug === "tasmim-olab-tamoor-taghleef-saudi" && <Link href="/services/dates-packaging-design">خدمة تصميم العبوات</Link>}
+                {post.slug === "tasmim-howia-basaria-mataem-cafes" && <Link href="/work/zaatar-w-simsim-brand-identity">دراسة حالة زعتر وسمسم</Link>}
+                {post.slug.startsWith("asaar-tasmim-huwiya-") && <Link href="/services/visual-identity">مخرجات تصميم الهوية</Link>}
+                {post.slug === "dalil-tasmim-profile-sharika" && <Link href="/services/company-profile-design">تصميم بروفايل شركة</Link>}
+                <Link href="/services">استعرض خدمات التصميم</Link>
+              </div>
+            </aside>
           </div>
 
         </div>

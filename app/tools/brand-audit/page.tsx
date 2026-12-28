@@ -2,7 +2,7 @@ import { Metadata } from "next"
 import BrandAuditClient from "./BrandAuditClient"
 
 export const metadata: Metadata = {
-  title: "أداة تدقيق وتقييم الهوية البصرية | تاج ستوديو",
+  title: "أداة تدقيق وتقييم الهوية البصرية",
   description:
     "قيّم قوة وتأثير الهوية البصرية لعلامتك التجارية (شركة، عيادة، مطعم) عبر اختبار تدقيق احترافي سريع، واحصل على تقرير تشخيصي فوري لنقاط القوة والفرص مجاناً.",
   keywords: ["تدقيق هوية بصرية", "تقييم براندنج", "Brand Audit", "تاج ستوديو"],

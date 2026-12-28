@@ -44,52 +44,6 @@ export const metadata: Metadata = {
   },
 }
 
-const professionalServiceSchema = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": "https://www.wearetagstudio.com/#organization",
-  name: "تاج ستوديو",
-  alternateName: ["Tag Studio", "استديو تاج", "استديو التاج"],
-  description:
-    "وكالة تصميم متخصصة في الهوية البصرية والشعارات والموشن جرافيك وتصميمات السوشيال ميديا والمطبوعات للشركات في مصر والسعودية.",
-  url: "https://www.wearetagstudio.com/",
-  image: "https://www.wearetagstudio.com/images/logo.png",
-  logo: {
-    "@type": "ImageObject",
-    url: "https://www.wearetagstudio.com/images/logo.png",
-  },
-  telephone: "+201009215131",
-  foundingDate: "2016",
-  priceRange: "$$",
-  areaServed: [
-    {
-      "@type": "Country",
-      name: "Egypt",
-    },
-    {
-      "@type": "Country",
-      name: "Saudi Arabia",
-    },
-    {
-      "@type": "AdministrativeArea",
-      name: "Gulf Cooperation Council",
-    },
-  ],
-  sameAs: [
-    "https://www.instagram.com/tagstudio.co",
-    "https://www.facebook.com/tagstudio.co",
-    "https://wa.me/201009215131",
-  ],
-  knowsAbout: [
-    "تصميم هوية بصرية",
-    "تصميم شعارات",
-    "موشن جرافيك",
-    "تصميم سوشيال ميديا",
-    "تصميم مطبوعات",
-    "تصميم مواقع إلكترونية",
-  ],
-}
-
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",

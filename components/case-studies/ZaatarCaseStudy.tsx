@@ -102,14 +102,14 @@ export default function ZaatarCaseStudy() {
   ]
 
   const palette = [
-    { name: "أخضر الزيتون", value: "#A8B51D", text: "text-white" },
+    { name: "أخضر الزيتون", value: "#A8B51D", text: "text-neutral-900" },
     { name: "أخضر رمادي", value: "#59645F", text: "text-white" },
-    { name: "ذهبي دافئ", value: "#D39B51", text: "text-white" },
+    { name: "ذهبي دافئ", value: "#D39B51", text: "text-neutral-900" },
     { name: "عاجي طبيعي", value: "#F4EFE5", text: "text-neutral-900" },
   ]
 
   return (
-    <main className="bg-[#f6f1e8] text-[#273127] relative">
+    <article className="bg-[#f6f1e8] text-[#273127] relative">
       {/* ── Premium Noise Overlay ── */}
       <div 
         className="pointer-events-none fixed inset-0 z-50 mix-blend-multiply opacity-[0.03]"
@@ -138,7 +138,7 @@ export default function ZaatarCaseStudy() {
             <span className="mx-2">/</span>
             <span aria-current="page">زعتر وسمسم</span>
           </nav>
-          <span className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-[#b5bfa8] sm:block">
+          <span className="hidden font-mono text-[10px] uppercase tracking-[0.3em] text-[#535e51] sm:block">
             Project No. 012
           </span>
         </div>
@@ -149,7 +149,7 @@ export default function ZaatarCaseStudy() {
               <div>
                 {/* Badge — يظهر أول حاجة */}
                 <FadeIn direction="up" duration={0.6} delay={0.1}>
-                  <p className="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-[#84920b]">
+                  <p className="mb-8 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.28em] text-[#596409]">
                     <span className="relative inline-block h-3 w-3 overflow-hidden rounded-full bg-[#a8b51d]">
                       <span className="absolute inset-0 animate-ping rounded-full bg-[#a8b51d] opacity-40" />
                     </span>
@@ -159,9 +159,9 @@ export default function ZaatarCaseStudy() {
 
                 {/* الاسم الإنجليزي — كبير درامي */}
                 <FadeIn direction="up" duration={1} delay={0.3}>
-                  <p className="font-serif text-5xl leading-none text-[#a5b315] sm:text-7xl lg:text-8xl">
+                  <p className="font-serif text-5xl leading-none text-[#596409] sm:text-7xl lg:text-8xl">
                     Zaatar w
-                    <span className="block text-[#c8914b]">Semsom</span>
+                    <span className="block text-[#975d23]">Semsom</span>
                   </p>
                 </FadeIn>
 
@@ -174,7 +174,7 @@ export default function ZaatarCaseStudy() {
 
                 {/* الوصف */}
                 <FadeIn direction="up" duration={0.8} delay={0.7}>
-                  <p className="mt-6 max-w-2xl text-base leading-8 text-[#697166] sm:text-lg">
+                  <p className="mt-6 max-w-2xl text-base leading-8 text-[#535e51] sm:text-lg">
                     هوية بصرية تستلهم مكوّنات الاسم وطبيعة المطبخ، وتحوّلها إلى
                     نظام مرن يجمع بين البساطة والدفء، ويصلح للتغليف والمطبوعات
                     والمحتوى الرقمي.
@@ -186,25 +186,25 @@ export default function ZaatarCaseStudy() {
               <FadeIn direction="up" duration={0.8} delay={0.9}>
                 <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7 border-t border-black/10 pt-8 text-sm sm:grid-cols-4">
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-[#8b9387]">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#535e51]">
                       العميل
                     </dt>
                     <dd className="mt-2 font-semibold">{project.client}</dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-[#8b9387]">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#535e51]">
                       الخدمة
                     </dt>
                     <dd className="mt-2 font-semibold">هوية بصرية</dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-[#8b9387]">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#535e51]">
                       القطاع
                     </dt>
                     <dd className="mt-2 font-semibold">مطاعم وأغذية</dd>
                   </div>
                   <div>
-                    <dt className="text-xs font-bold uppercase tracking-wider text-[#8b9387]">
+                    <dt className="text-xs font-bold uppercase tracking-wider text-[#535e51]">
                       النطاق
                     </dt>
                     <dd className="mt-2 font-semibold">{project.location}</dd>
@@ -233,13 +233,13 @@ export default function ZaatarCaseStudy() {
         <div className="mx-auto grid max-w-[1500px] lg:grid-cols-2">
           {/* Text Column (Appears on the right in RTL) */}
           <FadeIn direction="right" duration={0.8} className="p-8 sm:p-12 lg:p-16">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               The Creative Concept
             </p>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl text-[#273127]">
               الفكرة الإبداعية وراء هوية زعتر وسمسم
             </h2>
-            <p className="mt-5 leading-8 text-[#697166]">
+            <p className="mt-5 leading-8 text-[#535e51]">
               انطلقت فكرة الشعار من اسم العلامة نفسه، فتم البحث عن رابط بصري
               يجمع بين مكونين مألوفين في المطبخ العربي: أوراق الزعتر وحبة
               السمسم. الهدف لم يكن رسم المكونين بشكل مباشر، بل اختزالهما في
@@ -248,22 +248,22 @@ export default function ZaatarCaseStudy() {
 
             <div className="mt-10 space-y-6">
               <div className="border-r-2 border-[#a8b51d] pr-4">
-                <h3 className="font-bold text-[#84920b]">ورقة الزعتر</h3>
-                <p className="mt-2 text-sm leading-7 text-[#697166]">
+                <h3 className="font-bold text-[#596409]">ورقة الزعتر</h3>
+                <p className="mt-2 text-sm leading-7 text-[#535e51]">
                   منحت الرمز اتجاهه العضوي وإحساسه بالطبيعة والطزاجة، كما عبّرت
                   عن المكون الأساسي المرتبط باسم العلامة.
                 </p>
               </div>
               <div className="border-r-2 border-[#c8914b] pr-4">
-                <h3 className="font-bold text-[#c8914b]">حبة السمسم</h3>
-                <p className="mt-2 text-sm leading-7 text-[#697166]">
+                <h3 className="font-bold text-[#975d23]">حبة السمسم</h3>
+                <p className="mt-2 text-sm leading-7 text-[#535e51]">
                   أضافت الشكل الداخلي الناعم والإحساس بالدفء والمخبوزات، وربطت
                   الرمز بصريًا بالمنتجات التي تقدمها العلامة.
                 </p>
               </div>
               <div className="border-r-2 border-[#59645f] pr-4">
                 <h3 className="font-bold text-[#59645f]">الرمز النهائي</h3>
-                <p className="mt-2 text-sm leading-7 text-[#697166]">
+                <p className="mt-2 text-sm leading-7 text-[#535e51]">
                   نتج عن الدمج شكل متوازن يمكن قراءته كورقة نبات أو حبة طبيعية
                   في الوقت نفسه، ليعمل منفردًا كأيقونة أو بجوار الاسم العربي
                   والإنجليزي دون فقدان وضوحه.
@@ -271,7 +271,7 @@ export default function ZaatarCaseStudy() {
               </div>
             </div>
 
-            <div className="mt-10 rounded-2xl bg-[#eee8d8] p-6 text-sm leading-7 text-[#697166]">
+            <div className="mt-10 rounded-2xl bg-[#eee8d8] p-6 text-sm leading-7 text-[#535e51]">
               يعكس الرمز وعد العلامة: مكونات طبيعية، نكهة أصيلة، وتجربة معاصرة.
               لذلك تم تصميمه ليظل واضحًا على العبوات والملابس والواجهات والمحتوى
               الرقمي بمقاسات مختلفة.
@@ -293,29 +293,29 @@ export default function ZaatarCaseStudy() {
       <section className="mx-auto grid max-w-[1500px] gap-px px-4 pb-px sm:px-6 lg:grid-cols-2 lg:px-8">
         <FadeIn direction="up">
           <article className="min-h-[520px] bg-[#fbf8f1] p-8 sm:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
             Logo System
           </p>
           <h2 className="mt-5 text-3xl font-bold">نظام الشعار</h2>
 
           <div className="mt-10 space-y-8">
             <div className="rounded-2xl border border-black/8 bg-white/70 p-7 text-center">
-              <p className="font-serif text-3xl text-[#9eac16]">Zaatar w Semsom</p>
+              <p className="font-serif text-3xl text-[#596409]">Zaatar w Semsom</p>
               <p className="mt-3 text-xl font-bold text-[#bd8846]">زعتر وسمسم</p>
-              <p className="mt-4 text-xs text-[#81897e]">النسخة الأفقية</p>
+              <p className="mt-4 text-xs text-[#535e51]">النسخة الأفقية</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-black/8 bg-white/70 p-6 text-center">
                 <div className="mx-auto h-20 w-14 rotate-12 rounded-[70%_20%_70%_30%] bg-[#a8b51d]" />
-                <p className="mt-4 text-xs text-[#81897e]">الرمز</p>
+                <p className="mt-4 text-xs text-[#535e51]">الرمز</p>
               </div>
               <div className="rounded-2xl border border-black/8 bg-white/70 p-6 text-center">
-                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#a8b51d] text-[10px] font-bold text-[#87940e]">
+                <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-[#a8b51d] text-[10px] font-bold text-[#596409]">
                   ZAATAR
                   <br />
                   SEMSOM
                 </div>
-                <p className="mt-4 text-xs text-[#81897e]">الختم</p>
+                <p className="mt-4 text-xs text-[#535e51]">الختم</p>
               </div>
             </div>
           </div>
@@ -324,7 +324,7 @@ export default function ZaatarCaseStudy() {
 
         <FadeIn direction="up" delay={0.2}>
           <article className="min-h-[520px] bg-[#fbf8f1] p-8 sm:p-12">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
             Visual Language
           </p>
           <h2 className="mt-5 text-3xl font-bold">الألوان والخطوط</h2>
@@ -336,8 +336,8 @@ export default function ZaatarCaseStudy() {
               style={{ backgroundColor: palette[0].value }}
             >
               <div>
-                <p className="text-2xl font-bold text-white sm:text-3xl">{palette[0].name}</p>
-                <p className="mt-1 font-mono text-sm text-white/60">{palette[0].value}</p>
+                <p className="text-2xl font-bold text-neutral-900 sm:text-3xl">{palette[0].name}</p>
+                <p className="mt-1 font-mono text-sm text-neutral-900">{palette[0].value}</p>
               </div>
               {/* Decorative circle */}
               <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full border border-white/10 sm:h-56 sm:w-56" />
@@ -353,7 +353,7 @@ export default function ZaatarCaseStudy() {
                   style={{ backgroundColor: color.value }}
                 >
                   <p className="text-sm font-bold">{color.name}</p>
-                  <p className="mt-0.5 font-mono text-xs opacity-70">{color.value}</p>
+                  <p className="mt-0.5 font-mono text-xs">{color.value}</p>
                   {/* Subtle inner border */}
                   <div className="absolute inset-2 rounded-xl border border-current opacity-0 transition-opacity duration-300 group-hover:opacity-10" />
                 </div>
@@ -362,17 +362,17 @@ export default function ZaatarCaseStudy() {
           </div>
 
           <div className="mt-8 border-t border-black/10 pt-8">
-            <p className="text-sm font-bold uppercase tracking-wider text-[#8b9387]">
+            <p className="text-sm font-bold uppercase tracking-wider text-[#535e51]">
               Typography
             </p>
             <div className="mt-5 grid grid-cols-[0.8fr_1.2fr] items-end gap-5">
               <p className="font-serif text-7xl leading-none text-[#30372f]">Aa</p>
               <div>
                 <p className="text-5xl font-bold leading-none">أب</p>
-                <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#8b9387]">
+                <p className="mt-3 text-xs font-bold uppercase tracking-wider text-[#535e51]">
                   DG GHAREEB
                 </p>
-                <p className="mt-2 text-sm leading-7 text-[#697166]">
+                <p className="mt-2 text-sm leading-7 text-[#535e51]">
                   مزيج بين طابع دافئ ومقروئية واضحة في اللغتين العربية
                   والإنجليزية.
                 </p>
@@ -386,7 +386,7 @@ export default function ZaatarCaseStudy() {
       {/* ── Project Story Section ── */}
       <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mb-14">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
             Behind the Work
           </p>
           <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
@@ -403,13 +403,13 @@ export default function ZaatarCaseStudy() {
             >
               01
             </span>
-            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               Client Brief
             </p>
             <h3 className="relative mt-5 text-2xl font-bold">
               ما طلبه العميل
             </h3>
-            <p className="relative mt-5 leading-9 text-[#697166]">
+            <p className="relative mt-5 leading-9 text-[#535e51]">
               جاءنا العميل بطلب واضح: هوية بصرية متكاملة تشمل التغليف
               والمطبوعات والمحتوى الرقمي. كان يعرف ما يريده من الناحية
               الوظيفية، لكنه لم يكن يمتلك تصوّرًا بصريًا محددًا للشكل
@@ -427,13 +427,13 @@ export default function ZaatarCaseStudy() {
             >
               02
             </span>
-            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               Creative Vision
             </p>
             <h3 className="relative mt-5 text-2xl font-bold">
               رؤيتنا الفنية
             </h3>
-            <p className="relative mt-5 leading-9 text-[#697166]">
+            <p className="relative mt-5 leading-9 text-[#535e51]">
               قرّرنا أن نذهب باتجاه هوية دافئة تستلهم الطبيعة والأكل الطازج
               بلمسة عصرية. الاسم نفسه كان كنزًا بصريًا — زعتر وسمسم: مكوّنان
               من مطبخ المنطقة، كل منهما له شكله وملمسه وحضوره. الفكرة
@@ -452,13 +452,13 @@ export default function ZaatarCaseStudy() {
             >
               03
             </span>
-            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="relative text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               The Breakthrough
             </p>
             <h3 className="relative mt-5 text-2xl font-bold">
               لحظة الاتفاق
             </h3>
-            <p className="relative mt-5 leading-9 text-[#697166]">
+            <p className="relative mt-5 leading-9 text-[#535e51]">
               اللحظة الحقيقية جاءت في مرحلتين: أولًا حين اكتشفنا أن اسم
               المطعم بحد ذاته فيه مادة بصرية غنية — فكرة دمج مكوّنَي الزعتر
               والسمسم في شكل مجرّد واحد أصبحت الحل الذي لم يكن يتوقعه أحد.
@@ -473,7 +473,7 @@ export default function ZaatarCaseStudy() {
         {/* Pull Quote */}
         <FadeIn direction="up">
           <figure className="mt-px bg-[#a8b51d] px-8 py-12 text-center sm:px-16 sm:py-16">
-          <blockquote className="mx-auto max-w-3xl text-2xl font-bold leading-relaxed text-white sm:text-3xl">
+          <blockquote className="mx-auto max-w-3xl text-2xl font-bold leading-relaxed text-neutral-900 sm:text-3xl">
             "الهوية الجيدة لا تُقرأ على الشاشة فقط — بل تُشعر بها لما تمسكها."
           </blockquote>
           <figcaption className="mt-5 text-sm font-semibold text-white/70">
@@ -505,13 +505,13 @@ export default function ZaatarCaseStudy() {
       {/* ── Design Decisions Section ── */}
       <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="mb-12">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
             Design Rationale
           </p>
           <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
             لماذا هذه القرارات؟
           </h2>
-          <p className="mt-5 max-w-2xl leading-8 text-[#697166]">
+          <p className="mt-5 max-w-2xl leading-8 text-[#535e51]">
             كل عنصر في الهوية جاء بقرار مدروس، لا باختيار عشوائي — هنا نشرح
             السبب وراء كل اختيار.
           </p>
@@ -556,13 +556,13 @@ export default function ZaatarCaseStudy() {
               <span className="text-3xl" role="img" aria-label={item.label}>
                 {item.icon}
               </span>
-              <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#84920b]">
+              <p className="mt-5 text-xs font-bold uppercase tracking-wider text-[#596409]">
                 {item.label}
               </p>
               <h3 className="mt-2 text-lg font-bold text-[#273127]">
                 {item.decision}
               </h3>
-              <p className="mt-3 leading-8 text-sm text-[#697166]">{item.reason}</p>
+              <p className="mt-3 leading-8 text-sm text-[#535e51]">{item.reason}</p>
             </FadeInStaggerItem>
           ))}
         </FadeInStaggerContainer>
@@ -572,13 +572,13 @@ export default function ZaatarCaseStudy() {
       <section className="bg-[#fbf8f1]">
         <div className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mb-12">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               The Brief
             </p>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
               من المحادثة إلى الفكرة
             </h2>
-            <p className="mt-5 max-w-2xl leading-8 text-[#697166]">
+            <p className="mt-5 max-w-2xl leading-8 text-[#535e51]">
               بدأ المشروع برسائل واضحة لكن بلا تصوّر بصري — هذه المحادثات
               هي التي شكّلت نقطة البداية الحقيقية.
             </p>
@@ -620,7 +620,7 @@ export default function ZaatarCaseStudy() {
               <h3 className="text-2xl sm:text-3xl font-black mb-3">
                 تخطط لإطلاق مطعم، كافيه، أو علامة سريعة في السعودية ومصر؟
               </h3>
-              <p className="text-sm sm:text-base text-[#b5bfa8] max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base text-[#535e51] max-w-2xl leading-relaxed">
                 نحن لا نصمم شعارات فقط — بل نبني منظومة هوية وتغليف كاملة تشمل: هندسة علب الوجبات (Dieline)، أكواب القهوة، أكياس التوصيل، المنيو، وقوالب السوشيال ميديا المحفزة للطلب.
               </p>
             </div>
@@ -649,14 +649,14 @@ export default function ZaatarCaseStudy() {
 
         <div className="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               Applications
             </p>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
               تطبيقات الهوية
             </h2>
           </div>
-          <p className="max-w-xl leading-8 text-[#697166]">
+          <p className="max-w-xl leading-8 text-[#535e51]">
             تم تصميم النظام ليعمل بصورة متناسقة عبر العبوات والمطبوعات
             والحضور الرقمي، مع الحفاظ على البساطة وسهولة التعرف على العلامة.
           </p>
@@ -740,13 +740,13 @@ export default function ZaatarCaseStudy() {
       <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               Deliverables
             </p>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
               ماذا سُلِّم للعميل؟
             </h2>
-            <p className="mt-5 leading-8 text-[#697166]">
+            <p className="mt-5 leading-8 text-[#535e51]">
               الهوية الكاملة تُسلَّم في حزمة منظمة تضمن سهولة التطبيق من
               أي جهة — الطباعة، الديجيتال، أو التوظيف الداخلي للفريق.
             </p>
@@ -761,14 +761,14 @@ export default function ZaatarCaseStudy() {
                 { label: "ملفات الطباعة الجاهزة", detail: "PDF وTIF عالية الدقة لكل تطبيق" },
               ].map((item) => (
                 <FadeInStaggerItem key={item.label} direction="up" className="flex items-start gap-4">
-                  <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#a8b51d] text-white">
+                  <span className="mt-1 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-[#a8b51d] text-neutral-900">
                     <svg viewBox="0 0 12 10" className="h-3 w-3" fill="none">
                       <path d="M1 5l3.5 3.5L11 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </span>
                   <div>
                     <p className="font-bold text-[#273127]">{item.label}</p>
-                    <p className="mt-1 text-sm text-[#8b9387]">{item.detail}</p>
+                    <p className="mt-1 text-sm text-[#535e51]">{item.detail}</p>
                   </div>
                 </FadeInStaggerItem>
               ))}
@@ -776,19 +776,19 @@ export default function ZaatarCaseStudy() {
           </div>
 
           <aside className="rounded-3xl border border-[#a8b51d]/25 bg-[#fbf8f1] p-8">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#596409]">
               مدة التنفيذ
             </p>
             <p className="mt-3 text-5xl font-black text-[#273127]">
               3<span className="text-2xl font-bold"> أسابيع</span>
             </p>
-            <p className="mt-2 text-sm text-[#8b9387]">
+            <p className="mt-2 text-sm text-[#535e51]">
               من جلسة الاستماع الأولى حتى التسليم النهائي
             </p>
 
             <hr className="my-8 border-black/10" />
 
-            <p className="text-xs font-bold uppercase tracking-wider text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#596409]">
               مراحل العمل
             </p>
             <ol className="mt-4 space-y-0">
@@ -806,18 +806,18 @@ export default function ZaatarCaseStudy() {
                   )}
                   
                   {/* Number circle */}
-                  <span className="relative z-10 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#a8b51d] text-xs font-bold text-white">
+                  <span className="relative z-10 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#a8b51d] text-xs font-bold text-neutral-900">
                     {i + 1}
                   </span>
                   
-                  <span className="pt-0.5 text-sm text-[#697166]">{step}</span>
+                  <span className="pt-0.5 text-sm text-[#535e51]">{step}</span>
                 </li>
               ))}
             </ol>
 
             <Link
               href="/#contact-form"
-              className="mt-8 flex w-full items-center justify-center rounded-full bg-[#a8b51d] px-6 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:shadow-lg"
+              className="mt-8 flex w-full items-center justify-center rounded-full bg-[#a8b51d] px-6 py-3.5 text-sm font-bold text-neutral-900 transition hover:-translate-y-0.5 hover:shadow-lg"
             >
               ابدأ مشروعك الآن
             </Link>
@@ -827,15 +827,15 @@ export default function ZaatarCaseStudy() {
 
       {/* ── The Solution Banner ── */}
       <section className="bg-[#a7b317]">
-        <FadeIn direction="up" className="mx-auto grid max-w-[1500px] gap-10 px-6 py-14 text-white lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
+        <FadeIn direction="up" className="mx-auto grid max-w-[1500px] gap-10 px-6 py-14 text-neutral-900 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-white/75">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-neutral-900">
               The Solution
             </p>
             <h2 className="mt-4 text-3xl font-bold sm:text-4xl">
               هوية طبيعية، مرنة، وسهلة التذكّر
             </h2>
-            <p className="mt-5 max-w-3xl leading-8 text-white/85">
+            <p className="mt-5 max-w-3xl leading-8 text-neutral-900">
               {project.solution} النتيجة هي نظام بصري يمكنه التوسع من الشعار
               والتغليف إلى المواد التسويقية والمنصات الرقمية دون فقدان
               شخصيته.
@@ -850,51 +850,26 @@ export default function ZaatarCaseStudy() {
         </FadeIn>
       </section>
 
-      {/* ── Client Testimonial ── */}
-      <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="mb-10">
-          <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
-            Client Words
+      {/* ── Related service ── */}
+      <section className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8">
+        <div className="rounded-3xl bg-[#273127] p-8 text-white sm:p-12">
+          <h2 className="text-2xl font-bold sm:text-3xl">هل تخطط لهوية أو تغليف مطعمك؟</h2>
+          <p className="mt-4 max-w-3xl leading-8 text-white/90">
+            يوضح هذا المشروع كيف تعمل الألوان والخطوط والشعار عبر تطبيقات مختلفة، من أكياس وعلب المطعم إلى أوراق التغليف. ابدأ بتحديد نوع العبوات والمقاسات التي يحتاجها مشروعك.
           </p>
-          <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
-            قالها العميل
-          </h2>
+          <div className="mt-6 flex flex-wrap gap-6">
+            <Link href="/services/packaging-design" className="font-bold text-[#d8e77c] underline">تصميم الباكنج والتغليف</Link>
+            <Link href="/services/restaurant-branding" className="font-bold text-[#d8e77c] underline">تصميم هوية المطاعم</Link>
+            <Link href="/#contact-form" className="font-bold text-white underline">اطلب عرض سعر لمشروعك</Link>
+          </div>
         </div>
-
-        {/* TODO: ضع اقتباساً حقيقياً من العميل بعد الحصول عليه */}
-        <FadeIn direction="up">
-          <figure className="relative overflow-hidden rounded-3xl bg-[#273127] p-10 sm:p-16 lg:p-20">
-            {/* Large decorative quote mark */}
-            <span 
-              className="absolute -left-4 -top-8 select-none font-serif text-[12rem] font-black leading-none text-[#a8b51d]/[0.08]"
-              aria-hidden="true"
-            >
-              "
-            </span>
-            
-            <blockquote className="relative text-2xl font-bold leading-relaxed text-white sm:text-3xl lg:text-4xl lg:leading-snug">
-              ما توقعنا تطلع بهذا الشكل — الأكياس والعلب بقت جزء من تجربة
-              عميلنا في المطعم، الناس بتاخد صور معاهم.
-            </blockquote>
-            
-            <div className="relative mt-10 flex items-center gap-5 border-t border-white/10 pt-8">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#a8b51d] text-xl font-bold text-white">
-                ز
-              </div>
-              <div>
-                <p className="text-lg font-bold text-white">شيف مطعم زعتر وسمسم</p>
-                <p className="mt-0.5 text-sm text-white/50">عميل تاج ستوديو — الأحساء</p>
-              </div>
-            </div>
-          </figure>
-        </FadeIn>
       </section>
 
       {/* ── Related Work ── */}
       <section className="bg-[#fbf8f1]">
         <div className="mx-auto max-w-[1500px] px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
           <div className="mb-10">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#84920b]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#596409]">
               More Work
             </p>
             <h2 className="mt-4 text-4xl font-bold sm:text-5xl">
@@ -961,19 +936,19 @@ export default function ZaatarCaseStudy() {
 
       {/* ── Footer Nav ── */}
       <section className="mx-auto flex max-w-[1500px] flex-col justify-between gap-6 px-6 py-10 text-sm text-[#72796f] sm:flex-row sm:items-center lg:px-8">
-        <Link href="/work" className="font-bold text-[#7f8c0b] hover:underline">
+        <Link href="/work" className="font-bold text-[#596409] hover:underline">
           ← العودة إلى كل الأعمال
         </Link>
-        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#b5bfa8]">
+        <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-[#535e51]">
           TAG/012 — Zaatar w Semsom
         </span>
         <Link
           href="/services/visual-identity"
-          className="font-bold text-[#7f8c0b] hover:underline"
+          className="font-bold text-[#596409] hover:underline"
         >
           تعرف على خدمة تصميم الهوية البصرية →
         </Link>
       </section>
-    </main>
+    </article>
   )
 }

@@ -1,9 +1,9 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "تصميم وتغليف تمور الأمين | دراسة حالة | تاج ستوديو",
+  title: "تصميم وتغليف تمور الأمين | دراسة حالة",
   description:
-    "دراسة حالة تفصيلية لإعادة تصميم وتغليف منتجات تمور الأمين: استراتيجية بناء هوية التغليف وتوسيع التوزيع في الأسواق السعودية مع تاج ستوديو.",
+    "شاهد نماذج تغليف تمور الأمين من علب الهدايا إلى عبوات المنتجات، وتعرّف على المعلومات اللازمة لتسعير تصميم عبواتك.",
   alternates: {
     canonical: "https://www.wearetagstudio.com/lp/dates-packaging",
   },
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     images: [{ url: "/images/logo.png", width: 1200, height: 630, alt: "تاج ستوديو" }],
     title: "تصميم وتغليف تمور الأمين | دراسة حالة | تاج ستوديو",
     description:
-      "دراسة حالة تفصيلية لإعادة تصميم وتغليف منتجات تمور الأمين وتطوير الهوية البصرية للعبوات مع تاج ستوديو.",
+      "نماذج من علب الهدايا وعبوات منتجات تمور الأمين، وخطوات تجهيز طلب عرض السعر.",
     url: "https://www.wearetagstudio.com/lp/dates-packaging",
     siteName: "تاج ستوديو",
     locale: "ar_EG",

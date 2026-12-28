@@ -2,21 +2,20 @@ import { notFound } from "next/navigation"
 import { Metadata } from "next"
 import Link from "next/link"
 import { getLocationBySlug, getAllLocations } from "@/lib/locationsData"
-import CTASection from "@/app/components/CTASection"
-import Contact from "@/app/components/Contact"
+import ContactForm from "@/app/components/ContactForm"
 
 type Props = {
-  params: { city: string }
+  params: Promise<{ city: string }>
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const location = getLocationBySlug(params.city)
+  const location = getLocationBySlug((await params).city)
   if (!location) {
     return { title: "غير موجود" }
   }
   const canonicalUrl = `https://www.wearetagstudio.com/locations/${location.slug}`
   return {
-    title: location.metaTitle,
+    title: { absolute: location.metaTitle },
     description: location.metaDescription,
     keywords: location.keywords,
     alternates: { canonical: canonicalUrl },
@@ -44,33 +43,25 @@ export async function generateStaticParams() {
   }))
 }
 
-export default function LocationPage({ params }: Props) {
-  const location = getLocationBySlug(params.city)
+export default async function LocationPage({ params }: Props) {
+  const location = getLocationBySlug((await params).city)
 
   if (!location) {
     notFound()
   }
 
-  // Schema Markup for LocalBusiness
+  const url = `https://www.wearetagstudio.com/locations/${location.slug}`
   const schema = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "تاج ستوديو للتصميم - Tag Studio",
-    image: "https://www.wearetagstudio.com/images/logo.png",
-    "@id": `https://www.wearetagstudio.com/locations/${location.slug}`,
-    url: `https://www.wearetagstudio.com/locations/${location.slug}`,
-    telephone: "+201009215131",
-    priceRange: "$$",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: location.city,
-      addressCountry: location.country === "السعودية" ? "SA" : "EG",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      // Placeholder coordinates, would be customized per city in a real highly advanced setup
-      latitude: 24.7136,
-      longitude: 46.6753,
+    "@type": "Service",
+    "@id": `${url}#service`,
+    name: location.heroTitle,
+    url,
+    provider: { "@id": "https://www.wearetagstudio.com/#organization" },
+    areaServed: {
+      "@type": "City",
+      name: location.city,
+      containedInPlace: { "@type": "Country", name: location.country },
     },
     description: location.metaDescription,
   }
@@ -83,11 +74,11 @@ export default function LocationPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
 
-      <main className="min-h-screen pt-24 pb-16 bg-zinc-50 dark:bg-zinc-950">
+      <article className="pt-6 pb-10 bg-zinc-50 dark:bg-zinc-950">
         <div className="container mx-auto px-4 md:px-6">
           
           {/* Hero Section */}
-          <div className="max-w-4xl mx-auto text-center mt-12 mb-20">
+          <div className="max-w-4xl mx-auto text-center mt-6 mb-10">
             <h1 className="text-4xl md:text-6xl font-black text-zinc-900 dark:text-white tracking-tight mb-6 leading-tight">
               {location.heroTitle}
             </h1>
@@ -96,7 +87,7 @@ export default function LocationPage({ params }: Props) {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link 
-                href="/#contact-form" 
+                href="#contact-form"
                 className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform"
               >
                 احصل على عرض سعر
@@ -129,12 +120,12 @@ export default function LocationPage({ params }: Props) {
             </div>
           </div>
 
-          <CTASection />
+
           
         </div>
-      </main>
+      </article>
       
-      <Contact />
+      <ContactForm />
     </>
   )
 }

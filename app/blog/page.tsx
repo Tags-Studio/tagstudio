@@ -5,11 +5,11 @@ import BlogClientSection from "@/app/blog/BlogClientSection"
 
 // ✅ SEO Metadata - Google will read this
 interface Props {
-  searchParams: { category?: string }
+  searchParams: Promise<{ category?: string }>
 }
 
-export function generateMetadata({ searchParams }: Props): Metadata {
-  const hasCategory = !!searchParams?.category
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const hasCategory = !!(await searchParams)?.category
 
   return {
     title: "مدونة التصميم والهوية البصرية",
@@ -49,7 +49,10 @@ export const revalidate = 86400
 // ✅ Server Component — rendered on the server, fully readable by Google
 export default function BlogPage() {
   const today = new Date().toISOString().split("T")[0]
-  const publishedPosts = blogPosts.filter((post) => post.date <= today)
+  // Keep article bodies server-side. Search and category filters only need the card fields.
+  const publishedPosts = blogPosts
+    .filter(post => post.date <= today)
+    .map(({ content: _body, ...card }) => card)
 
   return (
     <div className="min-h-screen bg-background">

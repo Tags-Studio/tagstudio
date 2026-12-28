@@ -1,3 +1,6 @@
+"use client"
+
+import { useLanguage } from "@/context/LanguageContext"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -66,8 +69,11 @@ const trustPoints = [
 ]
 
 export default function Hero() {
+  const { language, dir } = useLanguage()
+  const en = language === "en"
+  const english = [["Design experience", "Since 2012"], ["Serving clients", "Saudi Arabia and Egypt"], ["Organized files", "For print and digital use"]]
   return (
-    <section className="relative isolate overflow-hidden border-b border-border/60 bg-background">
+    <section dir={dir} lang={language} className="relative isolate overflow-hidden border-b border-border/60 bg-background">
       <div
         className="pointer-events-none absolute inset-0 -z-20"
         aria-hidden="true"
@@ -76,7 +82,7 @@ export default function Hero() {
         <div className="absolute right-[-10rem] top-[10rem] h-[26rem] w-[26rem] rounded-full bg-blue-500/5 blur-3xl" />
       </div>
 
-      <div className="mx-auto grid min-h-[720px] max-w-7xl items-center gap-14 px-6 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-20">
+      <div className="mx-auto grid min-h-[720px] max-w-7xl items-center gap-9 px-5 py-9 lg:grid-cols-[1.02fr_0.98fr] lg:px-8 lg:py-20">
         <div
           className="relative order-2 mx-auto w-full max-w-[590px] lg:order-2 lg:justify-self-end"
         >
@@ -88,7 +94,7 @@ export default function Hero() {
           >
             <Image
               src="/images/hero.avif"
-              alt="تصميم يرمز إلى خدمات الهوية البصرية في تاج ستوديو"
+              alt={en ? "Tag Studio identity on business cards" : "هوية تاج ستوديو على بطاقات العمل"}
               fill
               priority
               fetchPriority="high"
@@ -101,49 +107,47 @@ export default function Hero() {
             className="absolute -bottom-5 right-4 rounded-2xl border border-border/80 bg-background/95 px-5 py-4 shadow-xl backdrop-blur-md sm:right-8"
           >
             <p className="text-sm font-bold text-foreground">
-              من الفكرة إلى هوية قابلة للتطبيق
+              {en ? "From concept to print" : "من الفكرة إلى هوية قابلة للتطبيق"}
             </p>
             <p className="mt-1 text-xs text-muted-foreground">
-              استراتيجية، تصميم، وتسليم منظم
+              {en ? "Strategy, design and handover" : "استراتيجية، تصميم، وتسليم منظم"}
             </p>
           </div>
         </div>
 
-        <div className="order-1 max-w-2xl text-right lg:order-1 lg:justify-self-start">
+        <div className="order-1 max-w-2xl text-start lg:order-1 lg:justify-self-start">
           <p className="mb-6 text-sm font-bold tracking-wide text-primary sm:text-base">
-            تاج ستوديو — هوية وتصميم للشركات
+            {en ? "Tag Studio · Saudi Arabia and Egypt" : "تاج ستوديو — هوية وتصميم للشركات"}
           </p>
 
-          <h1 className="text-4xl font-black leading-relaxed sm:leading-normal tracking-tight text-foreground sm:text-5xl lg:text-[4rem]">
-            <span className="block">نصمم هويات بصرية</span>
-            <span className="block mt-2 sm:mt-4">تجعل مشروعك</span>
-            <span className="block text-gradient mt-2 sm:mt-4">أوضح وأكثر ثقة</span>
+          <h1 className="text-4xl font-black leading-[1.35] tracking-tight sm:text-5xl lg:text-6xl">
+            <span className="block">{en ? "Brand identity" : "نصمم هويات بصرية"}</span>
+            <span className="mt-2 block text-primary">{en ? "and packaging design" : "وعبوات منتجات"}</span>
           </h1>
-
-          <p className="mt-7 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
-            من الشعار إلى دليل الهوية والمطبوعات والمحتوى البصري، نبني
-            للشركات في السعودية ومصر حضورًا متناسقًا وواضحًا وقابلًا للنمو.
+          <p className="mt-5 max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+            {en ? "From your logo and guidelines to packaging and print files. Tell us what you need and when you need it for a scoped quote."
+              : "من الشعار ودليل الهوية إلى التغليف وملفات الطباعة للشركات في السعودية ومصر. حدّد المخرجات وموعد الإطلاق لنجهّز عرض سعر يناسب مشروعك."}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center justify-start gap-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <Link
               href="/#contact-form"
-              className="apple-button min-w-[170px] px-8 py-3 text-center"
+              className="apple-button px-5 py-3 text-center"
             >
-              اطلب عرض سعر
+              {en ? "Request a quote" : "اطلب عرض سعر"}
             </Link>
 
             <Link
               href="/work"
-              className="inline-flex min-w-[170px] items-center justify-center gap-2 rounded-full border border-border bg-background px-8 py-3 font-semibold text-foreground transition hover:border-primary hover:text-primary"
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-border bg-background px-5 py-3 font-semibold text-foreground transition hover:border-primary hover:text-primary"
             >
-              شاهد أعمالنا
+              {en ? "See our work" : "شاهد أعمالنا"}
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
-                className="h-4 w-4"
+                className={en ? "h-4 w-4 rotate-180" : "h-4 w-4"}
                 aria-hidden="true"
               >
                 <path
@@ -156,17 +160,17 @@ export default function Hero() {
           </div>
 
           <ul className="mt-11 grid gap-5 border-t border-border/70 pt-7 sm:grid-cols-3">
-            {trustPoints.map((point) => (
+            {trustPoints.map((point, index) => (
               <li key={point.title} className="flex items-start gap-3">
                 <span className="mt-0.5 shrink-0 text-primary">
                   {point.icon}
                 </span>
                 <span>
                   <span className="block text-sm font-bold leading-6 text-foreground">
-                    {point.title}
+                    {en ? english[index][0] : point.title}
                   </span>
                   <span className="block text-xs leading-5 text-muted-foreground">
-                    {point.detail}
+                    {en ? english[index][1] : point.detail}
                   </span>
                 </span>
               </li>

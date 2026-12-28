@@ -3,7 +3,7 @@ import Script from "next/script"
 import NationalDay96Client from "./NationalDay96Client"
 
 export const metadata: Metadata = {
-  title: "تحميل هوية وشعار اليوم الوطني السعودي 96 | تاج ستوديو",
+  title: "تحميل هوية وشعار اليوم الوطني السعودي 96",
   description:
     "حمّل مجاناً هوية وشعار اليوم الوطني السعودي 96 (عزنا بطبعنا) بدقة PNG مفرغة، دليل الهوية PDF، موشن الشعار، ورسومات التلوين والخطوط الرسمية.",
   keywords: [

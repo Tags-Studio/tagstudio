@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import type React from "react"
 
 export const metadata: Metadata = {
-  title: "حاسبة العائد الاستثماري للعيادات والمراكز الطبية | تاج ستوديو",
+  title: "حاسبة العائد الاستثماري للعيادات والمراكز الطبية",
   description: "احسب العائد المالي لحملات التسويق الطبي والهوية البصرية لعيادتك، وتكلفة استقطاب المريض الجديد، ومعدل زيادة الحجوزات السنوية بدقة.",
   alternates: { canonical: "https://www.wearetagstudio.com/tools/medical-roi-calculator" },
   openGraph: {

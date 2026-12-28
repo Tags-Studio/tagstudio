@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useState, useEffect, useRef } from "react"
+import { leadEvent } from "@/lib/lead-events"
+import { whatsappUrl } from "@/lib/inquiries"
 import Link from "next/link"
 import {
   Download,
@@ -441,7 +443,8 @@ export default function NationalDay96Client() {
     e.preventDefault()
     if (!waName.trim() || !waDetails.trim()) return
     const message = `السلام عليكم تاج ستوديو،\n\nأنا: ${waName.trim()}\nأرغب بالاستفسار عن خدمات وتصاميم اليوم الوطني 96:\n${waDetails.trim()}`
-    window.open(`https://wa.me/201553909983?text=${encodeURIComponent(message)}`, "_blank")
+    leadEvent("whatsapp_click", "whatsapp", "national-day")
+    window.open(`${whatsappUrl}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer")
   }
 
   return (

@@ -311,7 +311,8 @@ export default function PaletteGenerator() {
 
   return (
     <>
-      <style>{`
+      {/* Static CSS only. Raw style text must match across SSR and hydration. */}
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         .pg-root { font-family: 'Inter', system-ui, sans-serif; background: #F7F7F8; color: #0F1D3D; min-height: 100vh; }
         .pg-card { background: #fff; border: 1px solid #E8E9ED; border-radius: 20px; box-shadow: 0 1px 3px rgba(15,29,61,0.04),0 1px 2px rgba(15,29,61,0.03); }
@@ -359,7 +360,7 @@ export default function PaletteGenerator() {
         @keyframes oF2 { 0%,100%{transform:translate(0,0) scale(1)} 50%{transform:translate(45px,-35px) scale(1.1)} }
         @keyframes oF3 { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(-35px,-30px) scale(1.05)} 66%{transform:translate(20px,25px) scale(.92)} }
         ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-thumb { background: rgba(15,29,61,0.1); border-radius: 3px; }
-      `}</style>
+      ` }} />
 
       <div className="pg-root" dir="rtl">
 

@@ -76,10 +76,9 @@ export default function Footer() {
 
         <div className="mt-8 pt-6 border-t border-border/30 flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground gap-4">
           <p>{t.footer.rights}</p>
-          <div className="flex gap-4">
-            <span>📍 {t.footer.saudiBranch}</span>
-            <span>📍 {t.footer.egyptBranch}</span>
-          </div>
+          <Link href="/about" className="hover:underline">
+            {language === "en" ? "Serving Saudi Arabia and Egypt" : "نخدم عملاء في السعودية ومصر"}
+          </Link>
         </div>
       </div>
     </footer>

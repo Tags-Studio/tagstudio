@@ -24,7 +24,7 @@ export default function WorkPage() {
           أعمال صُنعت لتترك أثراً في السوقين السعودي والمصري
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-muted-foreground">
-          استكشف نخبة من مشاريع تصميم الهوية البصرية، التغليف، وحملات السوشيال ميديا التي ساهمت في بناء الثقة ومضاعفة مبيعات عملاء تاج ستوديو.
+          استكشف نخبة من مشاريع تصميم الهوية البصرية، التغليف، وحملات السوشيال ميديا لعملاء تاج ستوديو.
         </p>
         <div className="mt-8 flex items-center justify-center gap-4">
           <Link href="/#contact-form" className="apple-button px-7 py-3 text-sm font-bold shadow-lg hover:scale-105 transition-transform">
@@ -33,6 +33,11 @@ export default function WorkPage() {
         </div>
       </header>
 
+      <nav aria-label="دراسات حالة مختارة" className="mx-auto flex max-w-5xl flex-wrap justify-center gap-6 px-6 py-6 text-primary underline">
+        <Link href="/work/al-mousa-school-cladding-facade">لوحات مدرسة الموسى</Link>
+        <Link href="/lp/dates-packaging">تغليف تمور الأمين</Link>
+        <Link href="/work/zaatar-w-simsim-brand-identity">هوية مطعم زعتر وسمسم</Link>
+      </nav>
       <div className="pb-10">
         <WorkGrid />
       </div>
@@ -55,7 +60,7 @@ export default function WorkPage() {
           <div className="p-6 bg-card/35 backdrop-blur-md rounded-2xl border border-border/50 shadow-sm">
             <h3 className="text-lg font-bold text-primary mb-3">حضور رقمي متكامل وقوي</h3>
             <p className="text-[13px] text-muted-foreground leading-relaxed">
-              من خلال تصميمات السوشيال ميديا الاحترافية وإدارة المحتوى، نساعد المراكز الطبية على تقديم رسائل توعوية جذابة تسهم في مضاعفة الحجوزات وبناء مجتمع مخلص ومتفاعل.
+              من خلال تصميمات السوشيال ميديا الاحترافية وإدارة المحتوى، نساعد المراكز الطبية على تقديم رسائل توعوية جذابة تشرح الخدمات وخطوات الحجز.
             </p>
           </div>
           <div className="p-6 bg-card/35 backdrop-blur-md rounded-2xl border border-border/50 shadow-sm">

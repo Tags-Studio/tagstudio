@@ -227,7 +227,8 @@ export default function AdsBudgetCalculator() {
   return (
     <>
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-      <style>{`
+      {/* Static CSS only. Raw style text must match across SSR and hydration. */}
+      <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=DM+Sans:wght@400;500;700&display=swap');
         .ads-root {
           --blue: #2563EB; --blue-light: #60A5FA; --blue-dim: rgba(37,99,235,0.06);
@@ -306,7 +307,7 @@ export default function AdsBudgetCalculator() {
         .tag-logo-mark span:nth-child(2) { background: #10B981; transform: translate(-50%,-50%) rotate(-15deg); }
         .tag-logo-mark span:nth-child(3) { background: #2563EB; transform: translate(-50%,-50%) rotate(-45deg); }
         .tag-logo-mark span:nth-child(4) { background: #EC4899; transform: translate(-50%,-50%) rotate(15deg); }
-      `}</style>
+      ` }} />
 
       <div className="ads-root relative min-h-screen pb-16">
         
@@ -317,18 +318,11 @@ export default function AdsBudgetCalculator() {
           <div className="orb orb-3"></div>
         </div>
 
-        {/* Navbar */}
-        <nav className="fixed top-0 inset-x-0 z-50 flex items-center justify-between px-6 md:px-10 py-4" style={{ background: "rgba(250,251,255,0.8)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", borderBottom: "1px solid var(--border)" }}>
-          <a href="/tools" className="flex items-center gap-3" style={{ textDecoration: "none" }}>
-            <div className="tag-logo-mark"><span></span><span></span><span></span><span></span></div>
-            <span className="font-dm font-bold text-base tracking-tight" style={{ color: "var(--blue)" }}>TAG STUDIO</span>
-          </a>
-          <a href="/" className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg" style={{ background: "var(--blue)", color: "#fff", boxShadow: "0 2px 12px rgba(37,99,235,0.25)", textDecoration: "none" }}>
-            الرئيسية
-          </a>
-        </nav>
+        <div className="relative z-10 mx-auto max-w-6xl px-6 pt-6">
+          <a href="/tools" className="font-bold text-blue-800 underline">كل الأدوات</a>
+        </div>
 
-        <main className="relative z-10">
+        <div className="relative z-10">
           
           {/* Header */}
           <header className="pt-32 pb-16 md:pt-40 md:pb-24 px-6 text-center max-w-4xl mx-auto">
@@ -653,7 +647,7 @@ export default function AdsBudgetCalculator() {
             <p className="text-[11px]" style={{ color: "var(--txt3)" }}>هذه الأرقام تقديرية مبنية على متوسطات القطاع وقد تختلف حسب السوق والمنطقة الجغرافية</p>
           </footer>
 
-        </main>
+        </div>
       </div>
     </>
   )
