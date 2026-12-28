@@ -1,5 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
+import CaseStudyVideo from "@/components/case-studies/CaseStudyVideo"
 import { caseStudies } from "@/lib/caseStudies"
 import { FadeIn, FadeInStaggerContainer, FadeInStaggerItem } from "@/components/ui/FadeIn"
 
@@ -215,13 +216,11 @@ export default function ZaatarCaseStudy() {
 
             {/* الفيديو — لوب تلقائي وسلس */}
             <FadeIn direction="left" duration={1.2} delay={0.4} className="relative min-h-[460px] bg-[#efeef0] lg:min-h-[760px] overflow-hidden group">
-              <video
+              <CaseStudyVideo
                 src="/videos/pizza-box.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.5s] group-hover:scale-[1.03]"
+                poster="/images/zaatar-box-highres.jpg"
+                label="عرض مرئي لتغليف علب زعتر وسمسم"
+                className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
             </FadeIn>
@@ -399,7 +398,7 @@ export default function ZaatarCaseStudy() {
           <FadeInStaggerItem direction="up" className="relative overflow-hidden bg-[#fbf8f1] p-8 sm:p-12">
             <span
               aria-hidden="true"
-              className="absolute -left-4 -top-6 select-none font-serif text-[9rem] font-black leading-none text-[#a8b51d]/[0.06]"
+              className="mb-4 inline-flex min-w-10 select-none items-center justify-center rounded-full bg-[#596409] px-3 py-1 font-mono text-xs font-bold text-white"
             >
               01
             </span>
@@ -423,7 +422,7 @@ export default function ZaatarCaseStudy() {
           <FadeInStaggerItem direction="up" className="relative overflow-hidden bg-[#f6f1e8] p-8 sm:p-12">
             <span
               aria-hidden="true"
-              className="absolute -left-4 -top-6 select-none font-serif text-[9rem] font-black leading-none text-[#a8b51d]/[0.06]"
+              className="mb-4 inline-flex min-w-10 select-none items-center justify-center rounded-full bg-[#596409] px-3 py-1 font-mono text-xs font-bold text-white"
             >
               02
             </span>
@@ -448,7 +447,7 @@ export default function ZaatarCaseStudy() {
           <FadeInStaggerItem direction="up" className="relative overflow-hidden bg-[#eee8d8] p-8 sm:p-12">
             <span
               aria-hidden="true"
-              className="absolute -left-4 -top-6 select-none font-serif text-[9rem] font-black leading-none text-[#a8b51d]/[0.06]"
+              className="mb-4 inline-flex min-w-10 select-none items-center justify-center rounded-full bg-[#596409] px-3 py-1 font-mono text-xs font-bold text-white"
             >
               03
             </span>
@@ -476,7 +475,7 @@ export default function ZaatarCaseStudy() {
           <blockquote className="mx-auto max-w-3xl text-2xl font-bold leading-relaxed text-neutral-900 sm:text-3xl">
             "الهوية الجيدة لا تُقرأ على الشاشة فقط — بل تُشعر بها لما تمسكها."
           </blockquote>
-          <figcaption className="mt-5 text-sm font-semibold text-white/70">
+          <figcaption className="mt-5 text-sm font-semibold text-[#273127]">
             فريق تاج ستوديو — مشروع زعتر وسمسم
           </figcaption>
           </figure>
@@ -496,7 +495,7 @@ export default function ZaatarCaseStudy() {
         
         {/* Centered text on the image */}
         <div className="absolute inset-0 flex items-center justify-center">
-          <p className="font-serif text-4xl font-bold text-white/90 drop-shadow-lg sm:text-6xl text-center leading-snug px-4">
+          <p className="mx-4 rounded-2xl bg-black/60 px-6 py-4 text-center font-serif text-4xl font-bold leading-snug text-white drop-shadow-lg sm:text-6xl">
             "تغليف يفتح الشهية.. ويعكس أصالة المذاق"
           </p>
         </div>
@@ -620,7 +619,7 @@ export default function ZaatarCaseStudy() {
               <h3 className="text-2xl sm:text-3xl font-black mb-3">
                 تخطط لإطلاق مطعم، كافيه، أو علامة سريعة في السعودية ومصر؟
               </h3>
-              <p className="text-sm sm:text-base text-[#535e51] max-w-2xl leading-relaxed">
+              <p className="max-w-2xl text-sm leading-relaxed text-[#e5e9de] sm:text-base">
                 نحن لا نصمم شعارات فقط — بل نبني منظومة هوية وتغليف كاملة تشمل: هندسة علب الوجبات (Dieline)، أكواب القهوة، أكياس التوصيل، المنيو، وقوالب السوشيال ميديا المحفزة للطلب.
               </p>
             </div>

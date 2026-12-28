@@ -1,10 +1,11 @@
 "use client"
 
 import Link from "next/link"
+import { whatsappUrl } from "@/lib/inquiries"
 import { useLanguage } from "@/context/LanguageContext"
 
 export default function Footer() {
-  const { language, t } = useLanguage()
+  const { language, dir, t } = useLanguage()
 
   const footerLinks = [
     {
@@ -18,6 +19,10 @@ export default function Footer() {
     {
       href: "/services/packaging-design",
       label: language === "en" ? "Packaging & Box Design" : "تصميم باكنج وتغليف",
+    },
+    {
+      href: "/services/annual-reports-design",
+      label: language === "en" ? "Annual Report Design" : "تصميم التقارير السنوية",
     },
     {
       href: "/services/company-profile-design",
@@ -48,7 +53,7 @@ export default function Footer() {
   ]
 
   return (
-    <footer className="border-t border-border bg-background">
+    <footer lang={language} dir={dir} className="border-t border-border bg-background">
       <div className="mx-auto max-w-7xl overflow-hidden px-6 py-12 lg:px-8">
         <div className="mb-8 text-center max-w-xl mx-auto">
           <h3 className="font-bold text-lg text-foreground">
@@ -57,11 +62,20 @@ export default function Footer() {
           <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
             {t.footer.description}
           </p>
+          <address className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm not-italic">
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline underline-offset-4">
+              {language === "en" ? "WhatsApp" : "واتساب"}: <bdi dir="ltr">+20 100 921 5131</bdi>
+            </a>
+            <a href="mailto:sales@wearetagstudio.com" className="font-semibold text-primary underline underline-offset-4">
+              {language === "en" ? "Email" : "البريد الإلكتروني"}: <bdi dir="ltr">sales@wearetagstudio.com</bdi>
+            </a>
+          </address>
+          {language === "en" && <p className="mt-4 text-sm leading-relaxed text-muted-foreground">Navigation and the inquiry form are available in English. Some pages remain in Arabic.</p>}
         </div>
 
         <nav
           className="flex flex-wrap justify-center gap-x-6 gap-y-4 border-t border-border/40 pt-8"
-          aria-label="Footer Navigation"
+          aria-label={language === "en" ? "Footer navigation" : "روابط التذييل"}
         >
           {footerLinks.map((link) => (
             <Link
