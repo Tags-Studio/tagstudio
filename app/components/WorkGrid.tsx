@@ -389,12 +389,14 @@ export default function WorkGrid({
 
       {/* ── 1. FILTERS (PILL BUTTONS WITH COUNTS) ── */}
       <div className="max-w-[1450px] mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none flex-nowrap sm:flex-wrap">
+        <div className="flex items-center gap-2.5 overflow-x-auto py-2 scrollbar-none flex-nowrap sm:flex-wrap">
           {filterTabs.map((tab) => {
             const isActive = activeFilter === tab.value
             return (
               <button
                 key={tab.value}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveFilter(tab.value)}
                 className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all whitespace-nowrap cursor-pointer border flex items-center gap-2 ${
                   isActive
@@ -406,7 +408,7 @@ export default function WorkGrid({
                 <span
                   className={`text-[11px] px-2 py-0.5 rounded-full font-mono font-extrabold ${
                     isActive
-                      ? "bg-black/25 text-black"
+                      ? "bg-primary text-primary-foreground ring-1 ring-primary-foreground/30"
                       : "bg-muted text-muted-foreground"
                   }`}
                 >
@@ -416,6 +418,7 @@ export default function WorkGrid({
             )
           })}
         </div>
+        <p className="sr-only" role="status">{`عدد الأعمال المعروضة: ${filteredProjects.length}`}</p>
       </div>
 
       {/* ── 2. BENTO PORTFOLIO GRID (FULL 42 PROJECTS) ── */}
@@ -439,12 +442,14 @@ export default function WorkGrid({
             return (
               <article
                 key={`${project.id}-${idx}`}
-                onClick={() => {
+                onClick={(event) => {
                   if (caseStudyUrl) {
                     window.location.href = caseStudyUrl
                   } else if (project.externalLink) {
                     window.open(project.externalLink, "_blank", "noopener,noreferrer")
                   } else {
+                    // Focus the accessible card action even when the photo is clicked.
+                    event.currentTarget.querySelector("button")?.focus({ preventScroll: true })
                     openModal(project)
                   }
                 }}
@@ -471,8 +476,8 @@ export default function WorkGrid({
                 {/* Always visible gradient & text overlay */}
                 <div className="absolute inset-0 flex flex-col justify-end p-6 sm:p-7 bg-gradient-to-t from-black/95 via-black/40 to-transparent opacity-95 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity duration-400 pointer-events-none">
                   {/* Project Number */}
-                  <div className="flex items-center gap-2 mb-2 text-primary font-mono text-xs font-bold tracking-wider">
-                    <span className="w-6 h-[2px] bg-primary inline-block" />
+                  <div className="flex items-center gap-2 mb-2 text-white font-mono text-xs font-bold tracking-wider">
+                    <span className="w-6 h-[2px] bg-white inline-block" />
                     <span>{formattedNumber}</span>
                   </div>
 
@@ -506,7 +511,7 @@ export default function WorkGrid({
                       <Link
                         href={caseStudyUrl}
                         aria-label={`عرض دراسة الحالة: ${project.title}`}
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-black/80 px-3 py-2 text-xs font-bold text-white underline underline-offset-4 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <span>عرض دراسة الحالة</span>
@@ -518,7 +523,7 @@ export default function WorkGrid({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`مشاهدة الفيديو على يوتيوب: ${project.title}`}
-                        className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                        className="inline-flex min-h-11 items-center gap-2 rounded-md bg-black/80 px-3 py-2 text-xs font-bold text-white underline underline-offset-4 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <span>مشاهدة الفيديو على يوتيوب</span>
@@ -527,8 +532,9 @@ export default function WorkGrid({
                     ) : (
                       <button type="button" aria-label={`عرض تفاصيل العمل: ${project.title}`} onClick={(event) => {
                         event.stopPropagation()
+                        event.currentTarget.focus({ preventScroll: true })
                         openModal(project)
-                      }} className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary group-hover:underline text-right focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+                      }} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-black/80 px-3 py-2 text-right text-xs font-bold text-white underline underline-offset-4 sm:text-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                         <span>عرض تفاصيل العمل</span>
                         <span className="text-base font-sans" aria-hidden="true">←</span>
                       </button>
