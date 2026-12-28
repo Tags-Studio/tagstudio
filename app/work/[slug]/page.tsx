@@ -19,9 +19,10 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const item = caseStudies.find((entry) => entry.slug === params.slug)
+  const { slug } = await params
+  const item = caseStudies.find((entry) => entry.slug === slug)
 
   if (!item) {
     return {}
@@ -161,30 +162,31 @@ function StandardCaseStudy({ slug }: { slug: string }) {
   )
 }
 
-export default function CaseStudyPage({
+export default async function CaseStudyPage({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
-  if (params.slug === "zaatar-w-simsim-brand-identity") {
+  const { slug } = await params
+  if (slug === "zaatar-w-simsim-brand-identity") {
     return <ZaatarCaseStudy />
   }
 
-  if (params.slug === "agricultural-development-association-brand-identity") {
+  if (slug === "agricultural-development-association-brand-identity") {
     return <AgriculturalCaseStudy />
   }
 
-  if (params.slug === "ragy-burger-brand-identity") {
+  if (slug === "ragy-burger-brand-identity") {
     return <RagyBurgerCaseStudy />
   }
 
-  if (params.slug === "saken-corporate-housing-brand-identity") {
+  if (slug === "saken-corporate-housing-brand-identity") {
     return <SakenCaseStudy />
   }
 
-  if (params.slug === "al-mousa-school-cladding-facade") {
+  if (slug === "al-mousa-school-cladding-facade") {
     return <AlMousaSchoolCaseStudy />
   }
 
-  return <StandardCaseStudy slug={params.slug} />
+  return <StandardCaseStudy slug={slug} />
 }
