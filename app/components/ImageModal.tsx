@@ -35,8 +35,12 @@ export default function ImageModal({
   useEffect(() => {
     const element = dialog.current
     if (!isOpen || !element) return
-    element.showModal()
-    return () => element.close()
+    const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    if (!element.open) element.showModal()
+    return () => {
+      if (element.open) element.close()
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true })
+    }
   }, [isOpen, imageUrl])
 
   const [zoomLevel, setZoomLevel] = useState(1)
@@ -58,7 +62,7 @@ export default function ImageModal({
   return (
     <AnimatePresence>
       {isOpen && (
-        <dialog ref={dialog} aria-label={title} onCancel={onClose} onClick={onClose}
+        <dialog ref={dialog} aria-label={title} onCancel={(event) => { event.preventDefault(); onClose() }} onClick={(event) => { if (event.target === event.currentTarget) onClose() }}
           className="m-auto max-h-[90dvh] w-full max-w-6xl overflow-y-auto rounded-3xl bg-background p-0 text-foreground backdrop:bg-black/80">
           <motion.div
             className={`relative bg-background rounded-3xl shadow-2xl max-w-6xl w-full ${
@@ -71,7 +75,7 @@ export default function ImageModal({
             onClick={(e: React.MouseEvent) => e.stopPropagation()}
           >
             {/* Close Button */}
-            <button
+            <button type="button"
               onClick={onClose}
               className="absolute top-4 right-4 text-foreground/80 hover:text-foreground z-20 p-2 rounded-full bg-background/80 backdrop-blur border border-border/40 hover:scale-110 transition-transform"
               aria-label="إغلاق"
@@ -94,7 +98,7 @@ export default function ImageModal({
 
               {/* Zoom Controls */}
               <div className="absolute bottom-4 left-4 flex gap-2 z-10">
-                <button
+                <button type="button"
                   onClick={handleZoomOut}
                   className="p-2 rounded-full bg-background/80 text-foreground border border-border/40 hover:bg-background disabled:opacity-50"
                   disabled={zoomLevel <= 1}
@@ -102,7 +106,7 @@ export default function ImageModal({
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <button
+                <button type="button"
                   onClick={handleZoomIn}
                   className="p-2 rounded-full bg-background/80 text-foreground border border-border/40 hover:bg-background disabled:opacity-50"
                   disabled={zoomLevel >= 3}

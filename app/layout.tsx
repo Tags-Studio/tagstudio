@@ -96,7 +96,7 @@ export default function RootLayout({
           <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
             <LeadEvents />
             <Header />
-            <main lang="ar" dir="rtl" className="min-h-screen">{children}</main>
+            <main id="main-content" tabIndex={-1} lang="ar" dir="rtl" className="min-h-screen">{children}</main>
             <Footer />
             <FloatingContactButtons />
           </ThemeProvider>

@@ -51,7 +51,10 @@ export default function Header() {
       }}
       className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/40 animate-slide-down"
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-2 focus:z-[70] focus:rounded-lg focus:bg-background focus:px-4 focus:py-3 focus:font-bold focus:text-foreground">
+        {language === "en" ? "Skip to main content" : "انتقل إلى المحتوى الرئيسي"}
+      </a>
+      <nav aria-label={language === "en" ? "Main navigation" : "التنقل الرئيسي"} className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
         <div className="flex flex-1 items-center">
           <Link href="/" className="-m-1.5 p-1.5">
             <span className="sr-only">تاج استوديو - Tag Studio</span>
@@ -213,7 +216,8 @@ export default function Header() {
           <button
             onClick={toggleLanguage}
             className="flex items-center gap-1.5 rounded-full min-h-11 px-3 py-1.5 text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-all border border-primary/20"
-            title={language === "ar" ? "Switch to English" : "التحويل للغة العربية"}
+            title={language === "ar" ? "English interface — بعض الصفحات بالعربية" : "Switch to Arabic interface"}
+            aria-label={language === "ar" ? "عرض الواجهة بالإنجليزية — بعض الصفحات بالعربية" : "Switch to Arabic interface"}
           >
             <LanguageIcon className="h-4 w-4" />
             <span>{language === "ar" ? "EN" : "عربي"}</span>
@@ -223,7 +227,8 @@ export default function Header() {
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
               className="rounded-full p-3 min-h-11 min-w-11 bg-primary/10 text-primary hover:bg-primary/20 transition-colors"
-              title={theme === "dark" ? "Light Mode" : "Dark Mode"}
+              title={theme === "dark" ? (language === "en" ? "Light mode" : "الوضع الفاتح") : (language === "en" ? "Dark mode" : "الوضع الداكن")}
+              aria-label={theme === "dark" ? (language === "en" ? "Switch to light mode" : "التحويل للوضع الفاتح") : (language === "en" ? "Switch to dark mode" : "التحويل للوضع الداكن")}
             >
               {theme === "dark" ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
             </button>
@@ -241,6 +246,7 @@ export default function Header() {
         </div>
         <div id="mobile-navigation" hidden={!open}
           className="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto border-b bg-background px-6 py-3 shadow-lg xl:hidden">
+          {language === "en" && <p className="px-3 py-2 text-sm text-muted-foreground">English interface; some pages remain in Arabic.</p>}
           {mobileLinks.map(([href, label]) => (
             <Link key={href} href={href} className="block rounded-lg px-3 py-3 font-semibold hover:bg-secondary">
               {label}
