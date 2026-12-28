@@ -4,6 +4,26 @@ import { fileURLToPath } from "url"
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
+// Diagnostic only: collect would-be violations in Preview's browser console.
+// Do not switch to an enforced policy without auditing inline Next.js,
+// theme, JSON-LD and analytics scripts. Nonces would change SSG/ISR behavior.
+// No reporting endpoint, so no visitor URL or report payload leaves the browser.
+const previewCsp = [
+  "default-src 'self'",
+  "base-uri 'self'",
+  "object-src 'none'",
+  "frame-ancestors 'self'",
+  "form-action 'self'",
+  "script-src 'self' https://www.googletagmanager.com https://va.vercel-scripts.com https://vercel.live",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://api.dicebear.com https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com",
+  "font-src 'self' data:",
+  "media-src 'self' blob:",
+  "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://vercel.live",
+  "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://vitals.vercel-insights.com https://va.vercel-scripts.com https://vercel.live",
+  "worker-src 'self' blob:",
+].join("; ")
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -69,6 +89,10 @@ const nextConfig = {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=()",
           },
+          ...(process.env.VERCEL_ENV === "preview" ? [{
+            key: "Content-Security-Policy-Report-Only",
+            value: previewCsp,
+          }] : []),
         ],
       },
       {
