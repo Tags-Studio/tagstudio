@@ -264,6 +264,9 @@ export default async function ServicePage({ params }: Props) {
                 <div className="mt-6 flex flex-wrap gap-6 font-bold text-primary underline underline-offset-4">
                   <Link href="/#contact-form">اطلب عرض سعر مكتوبًا</Link>
                   {guide?.links.slice(0, 1).map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
+                  {service.slug === "annual-reports-design" && process.env.VERCEL_ENV === "preview" && (
+                    <Link href="/work/annual-reports">معرض نماذج التقارير السنوية (معاينة)</Link>
+                  )}
                   {service.slug === "restaurant-branding" && <Link href="/work/zaatar-w-simsim-brand-identity">دراسة حالة زعتر وسمسم</Link>}
                 </div>
               </div>
