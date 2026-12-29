@@ -28,6 +28,29 @@ const features = [
   },
 ]
 
+const specialistServices = [
+  {
+    title: "تصميم عبوات وتغليف المنتجات",
+    description: "علب وملصقات ومعاينات وملفات جاهزة للطباعة.",
+    href: "/services/packaging-design",
+  },
+  {
+    title: "تصميم التقارير السنوية",
+    description: "تقارير الجمعيات والمؤسسات، جداول وإنفوجرافيك وإخراج طباعي ورقمي.",
+    href: "/services/annual-reports-design",
+  },
+  {
+    title: "تصميم هوية المطاعم",
+    description: "هوية وقوائم طعام وتغليف يوحّد تجربة العلامة.",
+    href: "/services/restaurant-branding",
+  },
+  {
+    title: "تصميم بروفايل الشركات",
+    description: "ملفات تعريفية وسوابق أعمال ووثائق التأهيل المؤسسي.",
+    href: "/services/company-profile-design",
+  },
+]
+
 export default function FeatureCarousel() {
   return (
     <section
@@ -98,6 +121,32 @@ export default function FeatureCarousel() {
             </article>
           ))}
         </div>
+        <div className="mt-12 border-t border-border pt-8">
+          <h3 className="text-center text-xl font-bold text-foreground">
+            حلول تصميم متخصصة للشركات والجمعيات
+          </h3>
+          <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+            {specialistServices.map((service) => (
+              <li key={service.href} className="min-w-0">
+                <Link
+                  href={service.href}
+                  className="group flex h-full min-w-0 flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <span className="font-bold leading-7 text-foreground group-hover:text-primary">
+                    {service.title}
+                  </span>
+                  <span className="mt-2 text-sm leading-6 text-muted-foreground">
+                    {service.description}
+                  </span>
+                  <span className="mt-auto pt-4 text-sm font-semibold text-primary group-hover:underline" aria-hidden="true">
+                    تفاصيل الخدمة ←
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+
       </div>
     </section>
   )
