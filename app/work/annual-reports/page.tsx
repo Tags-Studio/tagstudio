@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import Link from "next/link"
 
-type Mockup = { src: string; alt: string; label: string }
+import { MockupImage, ReportLightbox, type Mockup } from "./ReportLightbox"
 type ReportProject = { id: string; title: string; organization: string; year?: string; kind: string; summary: string; hero: Mockup; details: Mockup[] }
 
 const imageRoot = "/images/annual-reports/"
@@ -14,15 +13,26 @@ const ayyan: ReportProject = {
     { src: imageRoot + "ayyan-2022-spread.webp", alt: "عرض تصميم فصل داخلي وجداول بيانات من تقرير أيان", label: "نظام الصفحات والجداول" },
     { src: imageRoot + "ayyan-2022-cover-detail.webp", alt: "لقطة مقرّبة لتفاصيل الغلاف والخط والنمط البصري لأيان", label: "تفاصيل الغلاف" },
     { src: imageRoot + "ayyan-2022-chart-detail.webp", alt: "لقطة مقرّبة للرسوم البيانية وتدرج العناوين داخل التقرير", label: "الإنفوجرافيك وتنسيق البيانات" },
+    { src: imageRoot + "ayyan-2022-intro-spread.webp", alt: "الصفحات الافتتاحية لتقرير أيان بتدرجات التركواز والكحلي", label: "تصميم الصفحات الافتتاحية" },
+    { src: imageRoot + "ayyan-2022-section-detail.webp", alt: "تكبير تصميم عنوان الفصل من تقرير أيان والنمط البصري", label: "تفاصيل بداية الفصل" },
+    { src: imageRoot + "ayyan-2022-pie-detail.webp", alt: "تكبير رسم دائري لتوزيع البيانات في التقرير", label: "تفاصيل الرسم الدائري" },
   ],
 }
 const related: ReportProject[] = [
   { id: "aljabr", title: "نموذج تصميم التقرير السنوي", organization: "مؤسسة الجبر الخيرية", kind: "نموذج تصميم وإخراج", summary: "تصميم الغلاف والنظام البصري للصفحات الداخلية وتنسيق عرض الرؤية والرسالة والأثر.",
     hero: { src: imageRoot + "aljabr-mockup.webp", alt: "موك أب تصميم غلاف تقرير مؤسسة الجبر الخيرية وصفحات داخلية", label: "عرض التقرير" },
-    details: [{ src: imageRoot + "aljabr-detail.webp", alt: "تفاصيل الأيقونات والتايبوجرافي والتقسيمات في تصميم التقرير", label: "تفاصيل النظام البصري" }] },
+    details: [{ src: imageRoot + "aljabr-detail.webp", alt: "تفاصيل الأيقونات والتايبوجرافي والتقسيمات في تصميم التقرير", label: "تفاصيل النظام البصري" },
+      { src: imageRoot + "aljabr-financial-spread.webp", alt: "صفحتان من التقرير تعرضان الأرقام والجداول بتصميم موحد", label: "إخراج الصفحات المالية" },
+      { src: imageRoot + "aljabr-impact-detail.webp", alt: "تكبير تصميم الأرقام والعناوين والأيقونات لعرض المشاريع والمساعدات", label: "تفاصيل عرض الأرقام" },
+      { src: imageRoot + "aljabr-icon-system-detail.webp", alt: "تكبير إيقونات وتنسيق عناصر قياس الأثر", label: "تفاصيل الأيقونات وقياس الأثر" },
+    ] },
   { id: "faisaliah-2023", title: "أخبار الفيصلية", organization: "جمعية البر بالأحساء • مركز بر الفيصلية", year: "2023", kind: "إصدار مؤسسي", summary: "إخراج غلاف الإصدار الأفقي وتصميم صفحات الرؤية والقيم وجداول المشاريع.",
     hero: { src: imageRoot + "faisaliah-2023-mockup.webp", alt: "موك أب غلاف أخبار الفيصلية 2023 وصفحات داخلية أفقية", label: "عرض الإصدار" },
-    details: [{ src: imageRoot + "faisaliah-2023-detail.webp", alt: "لقطة مقرّبة لتصميم الرؤية والقيم والأيقونات في أخبار الفيصلية", label: "تفاصيل الصفحات" }] },
+    details: [{ src: imageRoot + "faisaliah-2023-detail.webp", alt: "لقطة مقرّبة لتصميم الرؤية والقيم والأيقونات في أخبار الفيصلية", label: "تفاصيل الصفحات" },
+      { src: imageRoot + "faisaliah-2023-section-spread.webp", alt: "صفحات متقابلة من أخبار الفيصلية تظهر الجدول وفاصل الأنشطة", label: "نظام الفصول والجداول" },
+      { src: imageRoot + "faisaliah-2023-cover-detail.webp", alt: "تكبير الخط العربي والعنوان وعناصر الغلاف", label: "تفاصيل تايبوجرافي الغلاف" },
+      { src: imageRoot + "faisaliah-2023-table-detail.webp", alt: "تكبير تصميم جدول المشاريع والألوان والخطوط", label: "تفاصيل إخراج الجدول" },
+    ] },
 ]
 
 export const metadata: Metadata = {
@@ -33,18 +43,6 @@ export const metadata: Metadata = {
 }
 
 const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-
-function MockupImage({ item, hero = false, sizes }: { item: Mockup; hero?: boolean; sizes: string }) {
-  return (
-    <figure className="min-w-0 overflow-hidden rounded-2xl border border-border bg-card">
-      <a href={item.src} target="_blank" rel="noopener noreferrer" aria-label={`عرض ${item.label} بالحجم الكامل (نافذة جديدة)`} className={`group relative block ${focus}`}>
-        <Image src={item.src} alt={item.alt} width={1600} height={1067} sizes={sizes} priority={hero} className="aspect-[1600/1067] w-full object-contain transition-opacity duration-200 group-hover:opacity-95" />
-        <span className="absolute bottom-3 left-3 rounded-full bg-black/70 px-3 py-1.5 text-xs font-semibold text-white">تكبير ↗</span>
-      </a>
-      <figcaption className="border-t border-border px-4 py-3 text-sm font-semibold text-muted-foreground">{item.label}</figcaption>
-    </figure>
-  )
-}
 
 export default function AnnualReportGallery() {
   return (
@@ -62,14 +60,14 @@ export default function AnnualReportGallery() {
             <div><p className="text-xs font-bold text-primary">المشروع المميز / 01</p><h2 id="featured-heading" className="mt-2 text-2xl font-extrabold sm:text-4xl">{ayyan.title}</h2><p className="mt-2 text-sm font-semibold text-muted-foreground">{ayyan.kind}</p></div>
             <span className="rounded-full border border-border px-4 py-1.5 text-sm font-semibold">{ayyan.year}</span>
           </div>
-          <MockupImage item={ayyan.hero} hero sizes="(max-width: 768px) 94vw, 1100px" />
+          <ReportLightbox images={[ayyan.hero, ...ayyan.details]}><MockupImage item={ayyan.hero} hero sizes="(max-width: 768px) 94vw, 1100px" />
           <p className="mt-6 max-w-3xl text-base leading-8 text-muted-foreground">{ayyan.summary}</p>
-          <div className="mt-6 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">{ayyan.details.map(item => <MockupImage key={item.src} item={item} sizes="(max-width: 640px) 94vw, (max-width: 1024px) 44vw, 360px" />)}</div>
+          <div className="mt-6 grid min-w-0 grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">{ayyan.details.map(item => <MockupImage key={item.src} item={item} sizes="(max-width: 1024px) 44vw, 360px" />)}</div></ReportLightbox>
         </div>
       </section>
       <section aria-labelledby="additional-heading" className="border-y border-border bg-secondary/15">
         <div className="mx-auto max-w-7xl px-5 py-14 sm:px-6 lg:px-8"><p className="text-sm font-bold text-primary">Portfolio / 02–03</p><h2 id="additional-heading" className="mt-2 text-3xl font-extrabold sm:text-4xl">نماذج أخرى من التقارير والإصدارات</h2>
-          <div className="mt-8 grid min-w-0 gap-6 lg:grid-cols-2">{related.map(report => <article key={report.id} className="min-w-0 rounded-3xl border border-border bg-card p-4 sm:p-6"><MockupImage item={report.hero} sizes="(max-width: 1024px) 92vw, 520px"/><div className="mb-5 mt-5"><p className="text-xs font-bold text-primary">{report.organization}</p><h3 className="mt-2 text-xl font-extrabold sm:text-2xl">{report.title}</h3><p className="mt-2 text-sm font-semibold text-muted-foreground">{report.kind}{report.year ? ` • ${report.year}` : ""}</p><p className="mt-3 text-sm leading-7 text-muted-foreground">{report.summary}</p></div>{report.details.map(item => <MockupImage key={item.src} item={item} sizes="(max-width: 1024px) 92vw, 520px" />)}</article>)}</div>
+          <div className="mt-8 grid min-w-0 gap-6 lg:grid-cols-2">{related.map(report => <article key={report.id} className="min-w-0 rounded-3xl border border-border bg-card p-4 sm:p-6"><ReportLightbox images={[report.hero, ...report.details]}><MockupImage item={report.hero} sizes="(max-width: 1024px) 92vw, 520px"/><div className="mb-5 mt-5"><p className="text-xs font-bold text-primary">{report.organization}</p><h3 className="mt-2 text-xl font-extrabold sm:text-2xl">{report.title}</h3><p className="mt-2 text-sm font-semibold text-muted-foreground">{report.kind}{report.year ? ` • ${report.year}` : ""}</p><p className="mt-3 text-sm leading-7 text-muted-foreground">{report.summary}</p></div><div className="grid min-w-0 grid-cols-2 gap-3 sm:gap-4">{report.details.map(item => <MockupImage key={item.src} item={item} sizes="(max-width: 1024px) 44vw, 260px" />)}</div></ReportLightbox></article>)}</div>
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-6 lg:px-8 lg:py-20"><div className="rounded-3xl border border-border bg-card p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-8"><div><p className="font-bold text-primary">لديك تقرير سنوي قادم؟</p><h2 className="mt-3 text-2xl font-extrabold sm:text-3xl">خلّينا نرتب نطاق تقريرك قبل التصميم.</h2><p className="mt-4 max-w-2xl leading-8 text-muted-foreground">شاركنا نوع التقرير، عدد الصفحات واللغات والهوية وموعد النشر.</p></div><Link href="/#contact-form" className={`apple-button mt-6 inline-flex min-h-11 items-center px-7 py-3 font-bold lg:mt-0 ${focus}`}>اطلب عرض سعر</Link></div></section>
