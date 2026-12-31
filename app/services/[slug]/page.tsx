@@ -254,10 +254,10 @@ export default async function ServicePage({ params }: Props) {
                     <span>↗</span>
                   </a>
                   <a
-                    href="#service-portfolio"
+                    href={service.slug === "annual-reports-design" ? "/work/annual-reports" : "#service-portfolio"}
                     className="rounded-full border border-border/80 bg-card/60 px-8 py-4 text-base font-bold text-foreground transition hover:border-primary hover:text-primary hover:bg-card"
                   >
-                    {hasExamples ? "شاهد النماذج" : "اطلب نموذجًا"}
+                    {service.slug === "annual-reports-design" ? "شاهد نماذج التقارير السنوية" : hasExamples ? "شاهد النماذج" : "اطلب نموذجًا"}
                   </a>
                 </div>
 
