@@ -180,6 +180,12 @@ export default function ZaatarCaseStudy() {
                     نظام مرن يجمع بين البساطة والدفء، ويصلح للتغليف والمطبوعات
                     والمحتوى الرقمي.
                   </p>
+                  <Link
+                    href="/services/restaurant-branding"
+                    className="mt-6 inline-flex min-h-11 max-w-full items-center justify-center rounded-full bg-[#596409] px-6 py-3 text-center text-sm font-semibold leading-6 text-white transition-colors hover:bg-[#465005] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#596409] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fbf8f1]"
+                  >
+                    صمّم هوية مطعمك
+                  </Link>
                 </FadeIn>
               </div>
 

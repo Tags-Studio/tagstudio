@@ -29,10 +29,15 @@ export async function generateMetadata({
   }
 
   const canonical = `${baseUrl}/work/${item.slug}`
+  const isZaatar = item.slug === "zaatar-w-simsim-brand-identity"
 
   return {
-    title: item.title,
-    description: `${item.service} لـ ${item.client}. تعرّف على فكرة المشروع والتحدي والحل وتطبيقات الهوية البصرية.`,
+    title: isZaatar
+      ? "تصميم هوية بصرية وتغليف مطعم | دراسة حالة زعتر وسمسم"
+      : item.title,
+    description: isZaatar
+      ? "شاهد كيف صمم تاج ستوديو شعار وهوية وتغليف مطعم زعتر وسمسم بالأحساء، من الفكرة إلى تطبيقات العبوات والمطبوعات."
+      : `${item.service} لـ ${item.client}. تعرّف على فكرة المشروع والتحدي والحل وتطبيقات الهوية البصرية.`,
     alternates: {
       canonical,
     },
