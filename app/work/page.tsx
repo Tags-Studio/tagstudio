@@ -37,6 +37,7 @@ export default function WorkPage() {
         <Link href="/work/al-mousa-school-cladding-facade">لوحات مدرسة الموسى</Link>
         <Link href="/lp/dates-packaging">تغليف تمور الأمين</Link>
         <Link href="/work/zaatar-w-simsim-brand-identity">هوية مطعم زعتر وسمسم</Link>
+        <Link href="/work/annual-reports">معرض نماذج التقارير السنوية</Link>
       </nav>
       <div className="pb-10">
         <WorkGrid />

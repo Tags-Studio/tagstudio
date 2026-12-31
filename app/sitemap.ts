@@ -113,6 +113,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticRoutes,
+    ...(process.env.VERCEL_ENV === "production" ? [{
+      url: `${baseUrl}/work/annual-reports`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    }] : []),
     ...toolRoutes,
     ...locationRoutes,
     ...publishedPostRoutes,

@@ -39,7 +39,22 @@ export const metadata: Metadata = {
   title: "معرض تصميم التقارير السنوية",
   description: "تصميم تقارير سنوية وإصدارات مؤسسية، من الغلاف والفصول الداخلية إلى الرسوم البيانية والجداول، مع نماذج من أعمال تاج ستوديو.",
   alternates: { canonical: "https://www.wearetagstudio.com/work/annual-reports" },
-  robots: { index: false, follow: true },
+  robots: { index: process.env.VERCEL_ENV === "production", follow: true },
+  openGraph: {
+    title: "معرض تصميم التقارير السنوية | تاج ستوديو",
+    description: "نماذج تصميم وإخراج التقارير السنوية والإصدارات المؤسسية، من الأغلفة إلى تفاصيل الرسوم البيانية والجداول.",
+    url: "https://www.wearetagstudio.com/work/annual-reports",
+    siteName: "تاج ستوديو - Tag Studio",
+    locale: "ar_EG",
+    type: "website",
+    images: [{ url: imageRoot + "ayyan-2022-hero-official.webp", width: 1600, height: 1067, alt: ayyan.hero.alt }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "معرض تصميم التقارير السنوية | تاج ستوديو",
+    description: "استكشف نماذج تصميم التقارير السنوية والإصدارات المؤسسية.",
+    images: [imageRoot + "ayyan-2022-hero-official.webp"],
+  },
 }
 
 const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
