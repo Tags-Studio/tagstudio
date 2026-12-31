@@ -8,11 +8,11 @@ const imageRoot = "/images/annual-reports/"
 const ayyan: ReportProject = {
   id: "ayyan-2022", title: "التقرير السنوي لأيان للاستثمار", organization: "أيان للاستثمار", year: "2022", kind: "تقرير سنوي • 54 صفحة • 21 × 27 سم",
   summary: "عرض لتصميم الغلاف، الفصول الداخلية، وتنسيق الرسوم البيانية والجداول في تقرير مجلس الإدارة لعام 2022.",
-  hero: { src: imageRoot + "ayyan-2022-hero.webp", alt: "موك أب غلاف التقرير السنوي لأيان للاستثمار 2022 مع صفحات متقابلة من التقرير", label: "الغلاف والصفحات الداخلية" },
+  hero: { src: imageRoot + "ayyan-2022-hero-official.webp", alt: "موك أب غلاف التقرير السنوي لأيان للاستثمار 2022 مع صفحات متقابلة من التقرير", label: "الغلاف والصفحات الداخلية" },
   details: [
     { src: imageRoot + "ayyan-2022-spread.webp", alt: "عرض تصميم فصل داخلي وجداول بيانات من تقرير أيان", label: "نظام الصفحات والجداول" },
     { src: imageRoot + "ayyan-2022-cover-detail.webp", alt: "لقطة مقرّبة لتفاصيل الغلاف والخط والنمط البصري لأيان", label: "تفاصيل الغلاف" },
-    { src: imageRoot + "ayyan-2022-chart-detail.webp", alt: "لقطة مقرّبة للرسوم البيانية وتدرج العناوين داخل التقرير", label: "الإنفوجرافيك وتنسيق البيانات" },
+    { src: imageRoot + "ayyan-2022-chart-detail-official.webp", alt: "لقطة مقرّبة للرسوم البيانية وتدرج العناوين داخل التقرير", label: "الإنفوجرافيك وتنسيق البيانات" },
     { src: imageRoot + "ayyan-2022-intro-spread.webp", alt: "الصفحات الافتتاحية لتقرير أيان بتدرجات التركواز والكحلي", label: "تصميم الصفحات الافتتاحية" },
     { src: imageRoot + "ayyan-2022-section-detail.webp", alt: "تكبير تصميم عنوان الفصل من تقرير أيان والنمط البصري", label: "تفاصيل بداية الفصل" },
     { src: imageRoot + "ayyan-2022-pie-detail.webp", alt: "تكبير رسم دائري لتوزيع البيانات في التقرير", label: "تفاصيل الرسم الدائري" },
